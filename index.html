@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Roughly Qatar – Daily Estimation Game</title>
-<script>window.RQ_BUILD="2026-12-01.1";</script>
+<script>window.RQ_BUILD="2026-12-02.1";</script>
 <meta name="description" content="A fresh set of three how-many questions about Qatar every day. No exact answers — just reason your way close. What would you have guessed?">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roughly">
@@ -1816,6 +1816,7 @@ function adminCheck(){var u=fbUser();if(!u||u.anon||window.__rqAdmin!==undefined
 function handleCheck(){if(handleGet()||!window.RQGroups||!window.RQGroups.ensureHandle||handleCheck.busy)return;handleCheck.busy=true;
   window.RQGroups.ensureHandle().then(function(){handleCheck.busy=false;var el=document.getElementById("hname");if(el&&handleGet())openMenu()},function(){handleCheck.busy=false})}
 function openMenu(){setTimeout(adminCheck,0);setTimeout(handleCheck,0);
+  if(handleGet()&&window.RQGroups&&window.RQGroups.checkHandle&&!openMenu.hc){openMenu.hc=1;var before=handleText();window.RQGroups.checkHandle().then(function(){openMenu.hc=0;if(handleText()!==before&&document.getElementById("hname"))openMenu()},function(){openMenu.hc=0})}
   var sh=document.getElementById("sheet"),sc=document.getElementById("scrim");
   var first=Date.UTC(cm.y,cm.m,1)/864e5,off=new Date(first*864e5).getUTCDay(),dim=new Date(Date.UTC(cm.y,cm.m+1,0)).getUTCDate();
   var sd=new Date(START*864e5),td=new Date(today*864e5),cur=cm.y*12+cm.m;
@@ -2676,9 +2677,13 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
         pushProfile();return h;}
       throw new Error("Couldn’t save. Try again.");}
     // Once a day: is our name still ours (an admin can reset a bad one)? If not, fall back to "Player #1234".
-    async function checkHandle(){const h=hLocal();if(!h)return;try{if(Date.now()-(+localStorage.getItem("rq-hchk")||0)<86400000)return;}catch(e){}
-      try{const sn=await getDoc(doc(db,"handles",h.key));try{localStorage.setItem("rq-hchk",String(Date.now()));}catch(e){}
-        if(!sn.exists()||sn.data().uid!==uid()){try{localStorage.removeItem("rq-handle");}catch(e){}await claimHandle("Player",true);}}catch(e){}}
+    async function checkHandle(force){const h=hLocal();if(!h)return;try{if(Date.now()-(+localStorage.getItem("rq-hchk")||0)<(force?600000:86400000))return;}catch(e){}
+      try{await ready;const sn=await getDoc(doc(db,"handles",h.key));try{localStorage.setItem("rq-hchk",String(Date.now()));}catch(e){}
+        if(sn.exists()&&sn.data().uid===uid())return;
+        // Not ours any more. An admin may have given us a new name or tag: look for one before falling back.
+        let nh=null;try{const qs=await getDocs(query(collection(db,"handles"),where("uid","==",uid()),limit(1)));qs.forEach(x=>{const v=x.data();nh={name:v.name,tag:v.tag,key:x.id,auto:false};});}catch(e){}
+        if(nh){try{localStorage.setItem("rq-handle",JSON.stringify(nh));localStorage.setItem("rq-name",JSON.stringify({n:nh.name}));}catch(e){}pushProfile();if(window.RQ_profileApplied)window.RQ_profileApplied();return;}
+        try{localStorage.removeItem("rq-handle");}catch(e){}await claimHandle("Player",true);}catch(e){}}
     let pushT=null,pushDays={};
     function pushProfile(day){if(!isG())return;if(day)pushDays[day]=1;clearTimeout(pushT);
       pushT=setTimeout(async()=>{const u=auth.currentUser;if(!u||u.isAnonymous)return;const P=window.RQ_profile(),upd={coins:P.coins,carry:P.carry,upd:serverTimestamp()};if(P.handle)upd.handle=P.handle;
@@ -2715,6 +2720,7 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
       user(){const u=auth.currentUser;return u?{uid:u.uid,anon:u.isAnonymous,email:u.email||"",name:u.displayName||gName()}:null;},
       pushProfile,
       claimHandle(name){return claimHandle(name,false);},
+      checkHandle(){return checkHandle(true);},
       async ensureHandle(){if(hLocal())return hLocal();const n=gName();return claimHandle(n&&n.length>=2?n:"Player",!(n&&n.length>=2));},
       async signIn(){await ready;const prov=new GoogleAuthProvider();try{prov.setCustomParameters({prompt:"select_account"});}catch(e){}
         const a=auth.currentUser;let from=null;

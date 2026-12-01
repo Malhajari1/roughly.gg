@@ -153,20 +153,24 @@ service cloud.firestore {
                && request.resource.data.mergedFrom in request.resource.data.merged );
       }
 
-      // Admins grant coins: they may only touch `grants` (and create a doc holding just that for any player).
-      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['grants']);
-      allow update: if isAdmin() && changed().hasOnly(['grants']);
+      // Admins grant coins and set a player's name/number: they may only touch `grants` and `handle`
+      // (and create a doc holding just those for any player).
+      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['grants', 'handle']);
+      allow update: if isAdmin() && changed().hasOnly(['grants', 'handle']);
       allow delete: if false;
     }
 
     // Player names. Anyone signed in can claim a FREE name+tag for themselves (create fails if it exists);
-    // only the owner or an admin can release it. The ID must match the name and tag, so lookups are exact.
+    // admins can claim a free one FOR any player (e.g. "Rust #0001"). Only the owner or an admin can release it.
+    // The ID must match the name and tag, so lookups are exact. A player may list only their own (to pick up a
+    // name an admin gave them).
     match /handles/{h} {
       allow get: if signedIn();
-      allow list: if isAdmin();
+      allow list: if isAdmin() || (signedIn() && resource.data.uid == me());
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['uid', 'name', 'nameLower', 'tag', 'at'])
-        && request.resource.data.uid == me()
+        && (request.resource.data.uid == me() || isAdmin())
+        && request.resource.data.uid is string
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 24
         && request.resource.data.nameLower == request.resource.data.name.lower()
