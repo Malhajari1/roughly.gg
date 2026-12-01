@@ -208,3 +208,7 @@ No test suite in the repo. Previously verified with jsdom smoke tests and Playwr
 - Google: the profile stores `handle`; signing in to an existing account adopts that account's name and releases the device's old one (deleted via the anonymous session); a new link keeps the device's name.
 - Daily check (`checkHandle`, `rq-hchk`): if an admin reset the name (deleted the doc) the player falls back to "Player #…". Dev page searches "Name #1234" exactly or by name prefix, and has Reset name (logged as `reset_name`).
 - Needs the updated `backend/firestore.rules` (handles + players.handle) published BEFORE this build goes live.
+
+## Question wording: one person or everyone (1 Dec 2026, build 2026-12-01.1)
+- Every title must make the scope unmistakable. Whole-country totals start with "In total," (Arabic "إجمالاً،") unless Qatar itself is the subject ("How many eggs does Qatar eat every day?"). One-person questions say "one person", "one driver", "one Doha home" or "the average person" (Arabic "شخص واحد", "سائق واحد", "الشخص العادي"); never "someone" or "a driver".
+- Rewritten 1 Dec 2026: totals #31, 32, 56, 117, 118, 122, 127, 129, 131, 157, 158; one-person #21, 53, 55, 57, 116, 125, 189, 195. Some Arabic titles live both inline (`ar:`) and in `QAR` (QAR wins); change both.
