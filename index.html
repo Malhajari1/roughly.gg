@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Roughly Qatar – Daily Estimation Game</title>
-<script>window.RQ_BUILD="2026-12-01.1";</script>
+<script>window.RQ_BUILD="2026-12-02.2";</script>
 <meta name="description" content="A fresh set of three how-many questions about Qatar every day. No exact answers — just reason your way close. What would you have guessed?">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roughly">
@@ -169,7 +169,7 @@ button.main svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4;st
 .k.eq{background:var(--mar);color:#fff}
 button.main.use{height:50px;margin-top:12px;font-size:.95rem}
 .nl{display:block;font-size:.72rem;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;color:var(--mut);margin:16px 0 6px}
-#nt{width:100%;border:2px solid transparent;background:var(--tint);border-radius:16px;padding:12px 14px;font-size:.95rem;resize:vertical;outline:0;min-height:90px}
+#nt{width:100%;font-family:inherit;border:2px solid transparent;background:var(--tint);border-radius:16px;padding:12px 14px;font-size:.95rem;resize:vertical;outline:0;min-height:90px}
 #nt:focus{background:#fff;border-color:var(--mar)}
 .card.land{background:transparent;box-shadow:none;padding:0}
 .sec{background:#fff;border-radius:28px;padding:24px 22px;margin-bottom:14px;box-shadow:0 1px 0 rgba(122,18,48,.04),0 20px 50px -24px rgba(122,18,48,.25);animation:up .55s cubic-bezier(.2,.8,.2,1) both}
@@ -276,7 +276,6 @@ button.main.light svg{stroke:var(--mar)}
  .dnav{display:flex;gap:4px}
  .dnav a{font-weight:700;font-size:.9rem;color:var(--ink);text-decoration:none;padding:9px 16px;border-radius:12px}
  .dnav a:hover{background:#fff;color:var(--mar)}
- #menu{display:none}
  #streak{font-size:.85rem;padding:8px 14px}
  main{max-width:1120px;padding:28px 40px 56px}
  .layout{display:block}
@@ -294,7 +293,7 @@ button.main.light svg{stroke:var(--mar)}
  .big{font-size:3.2rem}
  .graph{max-width:560px;margin-left:auto;margin-right:auto}
  .grab{display:none}
- #sheet{left:50%;right:auto;bottom:auto;top:50%;margin:0;width:520px;height:min(780px,88vh);max-height:none;padding-left:28px;padding-right:28px;border-radius:28px;transform:translate(-50%,-44%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s;box-shadow:0 30px 80px rgba(28,18,23,.35)}
+ #sheet{left:50%;right:auto;bottom:auto;top:50%;margin:0;width:520px;height:auto;max-height:min(780px,88vh);padding-left:28px;padding-right:28px;border-radius:28px;transform:translate(-50%,-44%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s;box-shadow:0 30px 80px rgba(28,18,23,.35)}
  .shh{padding-top:22px}
  #sheet.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
  .card.land{padding:0;border-radius:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -495,7 +494,7 @@ body:not([data-view=land]) main{min-height:calc(100dvh - 76px);display:flex;flex
 .lstep b{position:absolute;left:15px;top:15px;width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem}
 .lstep h4{margin:0 0 2px;font-size:1.15rem;font-weight:600}
 .lstep span{color:var(--mut);font-size:.9rem}
-@media (min-width:960px){.card.land>.lhero,.card.land>.lsteps{grid-column:1/-1}.lsteps{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:960px){.card.land>.lhero,.card.land>.lsteps{grid-column:1/-1}.card.land .lsteps{grid-template-columns:repeat(3,1fr)}}
 /* v2: solid coloured question/reveal boards, white text */
 .card.qb{background:linear-gradient(160deg,var(--c),var(--c2));color:#fff;box-shadow:0 20px 46px -14px rgba(var(--cs),.65)}
 .card.qb h2{color:#fff;font-size:2.35rem}
@@ -1816,6 +1815,7 @@ function adminCheck(){var u=fbUser();if(!u||u.anon||window.__rqAdmin!==undefined
 function handleCheck(){if(handleGet()||!window.RQGroups||!window.RQGroups.ensureHandle||handleCheck.busy)return;handleCheck.busy=true;
   window.RQGroups.ensureHandle().then(function(){handleCheck.busy=false;var el=document.getElementById("hname");if(el&&handleGet())openMenu()},function(){handleCheck.busy=false})}
 function openMenu(){setTimeout(adminCheck,0);setTimeout(handleCheck,0);
+  if(handleGet()&&window.RQGroups&&window.RQGroups.checkHandle&&!openMenu.hc){openMenu.hc=1;var before=handleText();window.RQGroups.checkHandle().then(function(){openMenu.hc=0;if(handleText()!==before&&document.getElementById("hname"))openMenu()},function(){openMenu.hc=0})}
   var sh=document.getElementById("sheet"),sc=document.getElementById("scrim");
   var first=Date.UTC(cm.y,cm.m,1)/864e5,off=new Date(first*864e5).getUTCDay(),dim=new Date(Date.UTC(cm.y,cm.m+1,0)).getUTCDate();
   var sd=new Date(START*864e5),td=new Date(today*864e5),cur=cm.y*12+cm.m;
@@ -2676,9 +2676,13 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
         pushProfile();return h;}
       throw new Error("Couldn’t save. Try again.");}
     // Once a day: is our name still ours (an admin can reset a bad one)? If not, fall back to "Player #1234".
-    async function checkHandle(){const h=hLocal();if(!h)return;try{if(Date.now()-(+localStorage.getItem("rq-hchk")||0)<86400000)return;}catch(e){}
-      try{const sn=await getDoc(doc(db,"handles",h.key));try{localStorage.setItem("rq-hchk",String(Date.now()));}catch(e){}
-        if(!sn.exists()||sn.data().uid!==uid()){try{localStorage.removeItem("rq-handle");}catch(e){}await claimHandle("Player",true);}}catch(e){}}
+    async function checkHandle(force){const h=hLocal();if(!h)return;try{if(Date.now()-(+localStorage.getItem("rq-hchk")||0)<(force?600000:86400000))return;}catch(e){}
+      try{await ready;const sn=await getDoc(doc(db,"handles",h.key));try{localStorage.setItem("rq-hchk",String(Date.now()));}catch(e){}
+        if(sn.exists()&&sn.data().uid===uid())return;
+        // Not ours any more. An admin may have given us a new name or tag: look for one before falling back.
+        let nh=null;try{const qs=await getDocs(query(collection(db,"handles"),where("uid","==",uid()),limit(1)));qs.forEach(x=>{const v=x.data();nh={name:v.name,tag:v.tag,key:x.id,auto:false};});}catch(e){}
+        if(nh){try{localStorage.setItem("rq-handle",JSON.stringify(nh));localStorage.setItem("rq-name",JSON.stringify({n:nh.name}));}catch(e){}pushProfile();if(window.RQ_profileApplied)window.RQ_profileApplied();return;}
+        try{localStorage.removeItem("rq-handle");}catch(e){}await claimHandle("Player",true);}catch(e){}}
     let pushT=null,pushDays={};
     function pushProfile(day){if(!isG())return;if(day)pushDays[day]=1;clearTimeout(pushT);
       pushT=setTimeout(async()=>{const u=auth.currentUser;if(!u||u.isAnonymous)return;const P=window.RQ_profile(),upd={coins:P.coins,carry:P.carry,upd:serverTimestamp()};if(P.handle)upd.handle=P.handle;
@@ -2715,6 +2719,7 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
       user(){const u=auth.currentUser;return u?{uid:u.uid,anon:u.isAnonymous,email:u.email||"",name:u.displayName||gName()}:null;},
       pushProfile,
       claimHandle(name){return claimHandle(name,false);},
+      checkHandle(){return checkHandle(true);},
       async ensureHandle(){if(hLocal())return hLocal();const n=gName();return claimHandle(n&&n.length>=2?n:"Player",!(n&&n.length>=2));},
       async signIn(){await ready;const prov=new GoogleAuthProvider();try{prov.setCustomParameters({prompt:"select_account"});}catch(e){}
         const a=auth.currentUser;let from=null;
