@@ -576,6 +576,7 @@ html[dir=rtl] .mi>svg:last-child,html[dir=rtl] .gbtn>svg:last-child{transform:sc
 .revg{margin:4px 0 12px;padding:8px 10px 6px}
 .revg .pct{color:var(--mut);font-size:.78rem;margin-top:2px;justify-content:center;gap:.3em;flex-wrap:wrap}
 .revg .pct b{color:var(--mar);font-size:.92rem}
+.pct.pctw{display:block;text-align:center;font-weight:700;line-height:1.35}
 .revbtns{display:flex;gap:10px;margin-top:4px;align-items:stretch}
 .revbtns .ghost{flex:none;width:auto;height:58px;padding:0 18px;margin-top:0}
 .revbtns .main{flex:1;height:58px;margin-top:0}
@@ -1014,7 +1015,7 @@ var Q=[
 {c:"Everyday Qatar",t:"How many fire hydrants are there in Doha?",u:"hydrants",m:1.5e4,lo:5e3,hi:5e4,s:["Streets, compounds and towers across the city","roughly one hydrant every couple of hundred metres ≈ 15,000"],f:"Easy to miss until the one day it matters.",ar:{t:"كم صنبور إطفاء في الدوحة؟",u:"صنبور",s:["شوارع ومجمّعات وأبراج في أنحاء المدينة","نحو صنبور كل بضع مئات من الأمتار ≈ 15,000"],f:"يسهل ألّا تلاحظه حتى اليوم الذي يهمّ فيه."}},
 {c:"Travel",t:"How many cups of coffee are sold inside Hamad Airport in a day?",u:"cups",m:6e4,lo:2e4,hi:2e5,s:["About 149,000 passengers a day","× roughly 1 in 2.5 grabs a coffee airside ≈ 60,000 cups"],f:"Jet lag and layovers keep the baristas busy around the clock.",ar:{t:"كم كوب قهوة يُباع داخل مطار حمد في اليوم؟",u:"كوب",s:["نحو 149,000 مسافر يومياً","× نحو 1 من 2.5 يأخذ قهوة داخل المطار ≈ 60,000 كوب"],f:"فرق التوقيت والترانزيت يُبقيان الباريستا مشغولين على مدار الساعة."}},
 {c:"Sport",t:"How many padel balls are hit in Qatar over a weekend?",u:"balls",m:5e5,lo:1.5e5,hi:1.5e6,s:["Roughly 500 padel courts, busy much of the weekend","× a few hundred shots per session, over many sessions ≈ 500,000 struck"],f:"The sport went from niche to everywhere in a couple of years.",ar:{t:"كم كرة بادل تُضرَب في قطر خلال عطلة نهاية الأسبوع؟",u:"كرة",s:["نحو 500 ملعب بادل، مشغولة أغلب العطلة","× بضع مئات من الضربات لكل جلسة، على جلسات كثيرة ≈ 500,000 ضربة"],f:"انتقلت اللعبة من هامشية إلى كل مكان في سنتين."}},
-{c:"Food & drink",t:"How many grilled meat skewers does Qatar eat on a weekend evening?",u:"skewers",m:6e5,lo:2e5,hi:1.5e6,s:["About 500,000 people have mishwi or a grill on a weekend night","× roughly 1.2 skewers each ≈ 600,000"],f:"The smell of charcoal is the unofficial sound of a Doha Friday.",ar:{t:"كم سيخ لحم مشوي تأكل قطر في مساء عطلة نهاية الأسبوع؟",u:"سيخ",s:["نحو 500,000 شخص يأكلون مشاوي في ليلة عطلة","× نحو 1.2 سيخ لكل واحد ≈ 600,000"],f:"رائحة الفحم هي صوت جمعة الدوحة غير الرسمي."}},
+{c:"Food & drink",t:"In total, how many grilled meat skewers are eaten across Qatar on one weekend evening?",u:"skewers",m:6e5,lo:2e5,hi:1.5e6,s:["About 150,000 people have mishwi or a grill on a weekend night","× about 4 skewers each ≈ 600,000"],f:"The smell of charcoal is the unofficial sound of a Doha Friday.",ar:{t:"إجمالاً، كم سيخ لحم مشوي يؤكل في قطر كلها في مساء عطلة نهاية أسبوع واحد؟",u:"سيخ",s:["نحو 150,000 شخص يأكلون مشاوي في ليلة عطلة","× نحو 4 أسياخ لكل واحد ≈ 600,000"],f:"رائحة الفحم هي صوت جمعة الدوحة غير الرسمي."}},
 {c:"Geography",k:"D",t:"How many days a year does Qatar's temperature top 45°C?",u:"days",m:60,lo:25,hi:120,s:["Summer runs hot from June to September","roughly 60 days a year climb past 45°C"],f:"July and August do most of the heavy lifting.",ar:{t:"كم يوماً في السنة تتجاوز حرارة قطر 45°م؟",u:"يوم",s:["الصيف حار من يونيو إلى سبتمبر","نحو 60 يوماً في السنة تتجاوز 45°م"],f:"يوليو وأغسطس يتحمّلان العبء الأكبر."}},
 {"c":"Food & drink","t":"How many eggs does Qatar eat every day?","u":"eggs","m":2400000.0,"lo":1000000.0,"hi":5000000.0,"s":["About 3 million residents","× roughly 0.8 eggs each a day, from breakfast, baking and shakshuka ≈ 2.4 million"],"f":"Shakshuka alone has a lot to answer for.","ar":{"t":"كم بيضة تأكل قطر كل يوم؟","u":"بيضة","s":["نحو 3 ملايين نسمة","× نحو 0.8 بيضة لكل شخص يومياً، من الفطور والخبز والشكشوكة ≈ 2.4 مليون"],"f":"الشكشوكة وحدها عليها مسؤولية كبيرة."}},
 {"c":"Food & drink","t":"How many bananas does Qatar eat every day?","u":"bananas","m":1000000.0,"lo":300000.0,"hi":2500000.0,"s":["About 3 million residents","× roughly 1 banana for every 3 people a day ≈ 1 million"],"f":"The ones left in the office kitchen are gone by 10 am.","ar":{"t":"كم موزة تأكل قطر كل يوم؟","u":"موزة","s":["نحو 3 ملايين نسمة","× نحو موزة واحدة لكل 3 أشخاص يومياً ≈ مليون"],"f":"الموز المتروك في مطبخ المكتب يختفي قبل العاشرة صباحاً."}},
@@ -1619,6 +1620,7 @@ function verdict(g,q){var x=ratio(g,q);if(x<=1.05)return tr("Spot on");var hi=g>
 function vClass(g,q,s){return (g>=q.lo&&g<=q.hi)||s>=80?"good":s>=40?"mid":"bad"}
 function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))}
 function binSum(b){return b.reduce(function(a,c){return a+c},0)}
+var LOW_PCT=30;
 function pctile(s){var B=CD.bins,N=binSum(B)||1,i=Math.max(0,Math.min(19,Math.floor(s/5))),f=Math.min(1,(s-i*5)/5),c=0,k;for(k=0;k<i;k++)c+=B[k];c+=B[i]*f;return Math.max(1,Math.min(99,Math.round(100*c/N)))}
 function dens(s){var B=CD.bins,a=0,b=0,i,w;for(i=0;i<20;i++){w=Math.exp(-Math.pow((s-(i*5+2.5))/7,2)/2);a+=w*B[i];b+=w}return a/b}
 function ymax(){var m=Math.max.apply(null,CD.bins)||1,p=Math.pow(10,Math.floor(Math.log10(m))),r=m/p;return (r<=1?1:r<=2?2:r<=5?5:10)*p}
@@ -2028,7 +2030,11 @@ function chartLater(kind,qi,s,tok,tries){tries=tries||0;
     if(kind==="q"&&(o.rs||o.fs)&&drawGuessGraph(box,o,qi))return;
     CD={bins:o.dist,n:n,over:o.over||0,under:o.under||0,fk:o.fk||0,fb:o.fb||null};
     var pc=pctile(s);box.innerHTML=chartInner(kind);fixAxis(box);
-    if(kind==="day"){var pl=document.getElementById("pill");if(pl&&n>=5){pl.textContent=LANG==="ar"?"أفضل "+faD(100-pc)+"٪":"Top "+(100-pc)+"%";pl.style.display=""}}
+    // Challenge, don't punish: in the bottom 30% show a warm line instead of "Better than 3%" / "Top 97%". Display only;
+    // scores and stats are unchanged.
+    var low=pc<LOW_PCT,pe=box.querySelector(".pct");
+    if(low&&pe)pe.outerHTML="<p class='pct pctw'>"+(kind==="day"?(A?"كان يوماً صعباً. غداً بداية جديدة.":"Tough one today. Tomorrow’s a fresh start."):(A?"سؤال صعب. إلى التالي!":"A tricky one. On to the next!"))+"</p>";
+    if(kind==="day"&&!low){var pl=document.getElementById("pill");if(pl&&n>=5){pl.textContent=LANG==="ar"?"أفضل "+faD(100-pc)+"٪":"Top "+(100-pc)+"%";pl.style.display=""}}
     animate(s,pc,"graph")
   }).catch(function(e){
     if(tok!==viewTok)return;var b=document.getElementById("cbox");if(!b)return;

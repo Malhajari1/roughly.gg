@@ -13,7 +13,7 @@ ok(L.log.filter(x=>x.startsWith("PATCH")).length===1,"one write for the finished
 ok(s&&s.n===1&&s.sum>0&&Object.keys(s.q).length===3,"day node has 1 player, own average and 3 questions",s&&{n:s.n,sum:s.sum,q:Object.keys(s.q)});
 const hist=L.DB.p&&Object.values(L.DB.p)[0].h[T];ok(!!hist,"player's history entry written",hist);
 ok(L.log.filter(x=>x.startsWith("GET s/")).length<=2,"stats fetched at most twice in the whole game (cache)",L.log.filter(x=>x.startsWith("GET")));
-const view=await p.evaluate(()=>({chart:(document.getElementById("cbox")||{}).innerText}));ok(/players|player/i.test(view.chart),"results chart renders from the day node",view.chart.slice(0,120));
+const view=await p.evaluate(()=>({chart:(document.getElementById("cbox")||{}).innerText}));ok(/players|player|Tough one today/i.test(view.chart)&&/Accuracy score|100/.test(view.chart),"results chart renders from the day node",view.chart.slice(0,120));
 // reload: no second write
 await p.reload();await p.waitForTimeout(1500);L=await srv("/__log");ok(L.log.filter(x=>x.startsWith("PATCH")).length===1,"reload does not write again");
 // lost local flag (storage wipe of the marker) -> server refuses, client recognises it as already counted

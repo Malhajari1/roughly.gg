@@ -37,4 +37,10 @@ await fetch("http://127.0.0.1:8772/__reset");
  await d2.p.waitForTimeout(1500);await d2.p.evaluate(()=>{localStorage.removeItem("rq-sx-"+today)});await d2.p.click("#homeb");await d2.p.waitForFunction(()=>/players/.test((document.getElementById("havg")||{}).textContent||""),null,{timeout:15000}).catch(()=>{});
  ok(/2 players/.test(await d2.p.evaluate(()=>(document.getElementById("havg")||{}).textContent)),"with two players it says 2 players",await d2.p.evaluate(()=>(document.getElementById("havg")||{}).textContent));
  await d2.c.close();await c.close()}
+// 2: low percentile shows a warm line, not "Top 99%"; a good game still shows the percentile
+for(const [v,lowExp] of [["1",true],["good",false]]){const {c,p}=await dev();await load(p);
+ for(let k=0;k<3;k++){await p.fill("#in","");await p.type("#in",v==="good"?String(await p.evaluate(k=>Math.round(Q[ids[k]].m),k)):v);await p.click("#go");await p.waitForTimeout(300);await p.click("#nx");await p.waitForTimeout(350)}
+ await p.waitForTimeout(2000);const r=await p.evaluate(()=>({w:(document.querySelector(".pctw")||{}).textContent||"",pill:(document.getElementById("pill")||{}).style?document.getElementById("pill").style.display:"",pillT:(document.getElementById("pill")||{}).textContent||"",bt:!!document.querySelector(".pct #pn")}));
+ if(lowExp)ok(/Tough one today/.test(r.w)&&r.pill==="none"&&!r.bt,"bad game: warm line, no 'Top 99%' / 'Better than 1%'",r);
+ else ok(!r.w&&r.bt&&r.pill!=="none","good game: percentile shown as before",r);await c.close()}
 await B.close();console.log(fails?fails+" FAILED":"ALL PASSED");process.exit(fails?1:0)})().catch(e=>{console.error(e);process.exit(2)});
