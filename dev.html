@@ -83,23 +83,40 @@ async function search(){const q=$("q").value.trim(),out=$("res");$("qe").textCon
   }catch(e){$("qe").textContent=(e&&e.message)||"Search failed";}
   const ids=Object.keys(found);if(!ids.length){out.innerHTML="<p class='note'>No player found. Anonymous players only have a record once they've been granted coins, so search them by their full Player ID.</p>";return}
   out.innerHTML=ids.map(id=>{const p=found[id],b=bal(p.coins),gr=p.grants||{},gk=Object.keys(gr),h=hs[id]||(p.handle&&p.handle.key?{key:p.handle.key,name:p.handle.name,tag:p.handle.tag}:null);
-    return `<div class="card" style="background:var(--bg)"><b>${esc(h?h.name+" #"+h.tag:(p.name||"Player"))}</b> ${p.email?"· "+esc(p.email):""}<span style="float:right">${h?`<button class="g" data-rn="${esc(h.key)}" data-ru="${esc(id)}" style="padding:5px 10px;font-size:.8rem">Reset name</button> `:""}<button class="g" data-ct="${esc(id)}" data-nm="${esc(h?h.name:(p.name||"Player"))}" data-ok="${esc(h?h.key:"")}" style="padding:5px 10px;font-size:.8rem">Change tag</button></span><p class="note">Account ID <code>${esc(id)}</code></p>
+    return `<div class="card" style="background:var(--bg)"><b>${esc(h?h.name+" #"+h.tag:(p.name||"Player"))}</b> ${p.email?"· "+esc(p.email):""}<p class="note">Account ID <code style="word-break:break-all">${esc(id)}</code></p>
+      <div class="row" style="flex-wrap:wrap;gap:8px">${h?`<button class="g" data-rn="${esc(h.key)}" data-ru="${esc(id)}" style="padding:6px 12px;font-size:.85rem">Reset name</button>`:""}<button class="g" data-ct="${esc(id)}" style="padding:6px 12px;font-size:.85rem">Change name or number</button></div>
+      <div class="ctf" data-cf="${esc(id)}" data-ok="${esc(h?h.key:"")}" style="display:none;margin-top:10px">
+        <div class="row" style="flex-wrap:wrap;gap:8px;align-items:flex-end">
+          <label style="flex:2 1 150px;font-size:.8rem;font-weight:700">Name<input data-cn="${esc(id)}" value="${esc(h?h.name:(p.name||""))}" maxlength="20" autocomplete="off" style="width:100%"></label>
+          <label style="flex:1 1 90px;font-size:.8rem;font-weight:700">Number<input data-cg="${esc(id)}" value="${esc(h?h.tag:"")}" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="0001" autocomplete="off" style="width:100%"></label>
+          <button class="b" data-cs="${esc(id)}">Save</button>
+        </div>
+        <p class="note" data-cm="${esc(id)}">Becomes: <b data-cp="${esc(id)}">${esc(h?h.name+" #"+h.tag:"")}</b>. 4 or 5 digits, e.g. 0001. The pair must be free.</p>
+      </div>
       <p class="note">${b==null?"Coin balance: kept on the player's device (not signed in). Grants below reach them within a day.":"Synced coin balance: <b>"+b+"</b>"}${p.days?" · finished days: "+Object.keys(p.days).length:""}</p>
       ${gk.length?"<table><tr><th>Granted</th><th>Coins</th><th>Reason</th></tr>"+gk.sort().reverse().map(k=>`<tr><td>${esc(when(gr[k].at))}</td><td>${esc(gr[k].n)}</td><td>${esc(gr[k].reason)}</td></tr>`).join("")+"</table>":"<p class='note'>No grants yet.</p>"}
       <h3>Grant coins</h3><div class="row"><select data-n="${esc(id)}">${[1,2,3,5,10,20].map(n=>`<option>${n}</option>`).join("")}</select><input data-r="${esc(id)}" placeholder="Reason (required, e.g. bug report)" maxlength="200"><button class="b" data-g="${esc(id)}">Grant</button></div><p class="note" data-m="${esc(id)}"></p></div>`}).join("");
   out.querySelectorAll("[data-rn]").forEach(btn=>btn.onclick=async()=>{if(!confirm("Reset this player's name? They become \"Player #…\" and can pick a new one."))return;btn.disabled=true;
     try{await FS.deleteDoc(doc(db,"handles",btn.dataset.rn));await log("reset_name",{uid:btn.dataset.ru,reason:btn.dataset.rn});btn.textContent="Name reset";}catch(e){btn.disabled=false;alert((e&&e.message)||"Couldn't reset")}});
   // Admins can give any player a specific name + number (e.g. Rust #0001), as long as that pair is free.
-  out.querySelectorAll("[data-ct]").forEach(btn=>btn.onclick=async()=>{const pu=btn.dataset.ct,oldKey=btn.dataset.ok||"";
-    const name=String(prompt("Name for this player (2 to 20 letters):",btn.dataset.nm||"")||"").replace(/[^\p{L}\p{N} _.'-]/gu,"").trim().slice(0,20);if(!name)return;
-    if(name.length<2){alert("Use at least 2 letters.");return}
-    const tag=String(prompt("Number for "+name+" (4 or 5 digits, e.g. 0001):","")||"").trim();if(!tag)return;if(!/^\d{4,5}$/.test(tag)){alert("Use 4 or 5 digits, e.g. 0001.");return}
-    const key=name.toLowerCase()+"_"+tag;if(key===oldKey){alert("That's already their name and number.");return}btn.disabled=true;
-    try{await setDoc(doc(db,"handles",key),{uid:pu,name,nameLower:name.toLowerCase(),tag,at:serverTimestamp()});}
-    catch(e){btn.disabled=false;alert(name+" #"+tag+" is already taken (or the Firestore rules haven't been updated yet).");return}
-    if(oldKey){try{await FS.deleteDoc(doc(db,"handles",oldKey));}catch(e){}}
-    try{await setDoc(doc(db,"players",pu),{handle:{name,tag,key,auto:false}},{merge:true});}catch(e){}
-    await log("change_tag",{uid:pu,reason:name+" #"+tag});btn.textContent="Now "+name+" #"+tag;btn.dataset.ok=key;btn.disabled=false;});
+  // Inline form (no prompt() dialogs: phone and in-app browsers often block the second one).
+  const cName=v=>String(v||"").replace(/[^\p{L}\p{N} _.'-]/gu,"").trim().slice(0,20);
+  out.querySelectorAll("[data-ct]").forEach(btn=>btn.onclick=()=>{const f=out.querySelector(`[data-cf="${btn.dataset.ct}"]`);f.style.display=f.style.display==="none"?"block":"none";if(f.style.display==="block")f.querySelector("input").focus()});
+  out.querySelectorAll("[data-cf]").forEach(f=>{const pu=f.dataset.cf,ni=f.querySelector("[data-cn]"),ti=f.querySelector("[data-cg]"),pv=f.querySelector("[data-cp]"),msg=f.querySelector("[data-cm]"),sv=f.querySelector("[data-cs]");
+    const upd=()=>{ti.value=ti.value.replace(/\D/g,"").slice(0,5);pv.textContent=cName(ni.value)+" #"+ti.value};ni.oninput=upd;ti.oninput=upd;
+    const say=t=>{msg.textContent=t};
+    sv.onclick=async()=>{const name=cName(ni.value),tag=ti.value.trim(),oldKey=f.dataset.ok||"";
+      if(name.length<2){say("Name needs at least 2 letters.");return}
+      if(!/^\d{4,5}$/.test(tag)){say("Number must be 4 or 5 digits, e.g. 0001.");return}
+      const key=name.toLowerCase()+"_"+tag;if(key===oldKey){say("That's already their name and number.");return}
+      sv.disabled=true;say("Saving…");
+      try{await setDoc(doc(db,"handles",key),{uid:pu,name,nameLower:name.toLowerCase(),tag,at:serverTimestamp()});}
+      catch(e){sv.disabled=false;say(name+" #"+tag+" is already taken by someone else. Try another number.");return}
+      if(oldKey){try{await FS.deleteDoc(doc(db,"handles",oldKey));}catch(e){}}
+      try{await setDoc(doc(db,"players",pu),{handle:{name,tag,key,auto:false}},{merge:true});}catch(e){}
+      await log("change_tag",{uid:pu,reason:name+" #"+tag});f.dataset.ok=key;sv.disabled=false;
+      const card=f.closest(".card"),hb=card&&card.querySelector("b");if(hb)hb.textContent=name+" #"+tag;const rb=card&&card.querySelector("[data-rn]");if(rb){rb.dataset.rn=key;rb.disabled=false;rb.textContent="Reset name"}
+      say("Done. Now "+name+" #"+tag+". Their game picks it up the next time they open the menu (within about 10 minutes).");}});
   out.querySelectorAll("[data-g]").forEach(btn=>btn.onclick=async()=>{const id=btn.dataset.g,n=+out.querySelector(`[data-n="${id}"]`).value,reason=out.querySelector(`[data-r="${id}"]`).value.trim(),m=out.querySelector(`[data-m="${id}"]`);
     if(!reason){m.textContent="Add a reason first.";return}btn.disabled=true;
     try{const gid=Date.now()+"_"+rid(4);await setDoc(doc(db,"players",id),{grants:{[gid]:{n,reason,at:serverTimestamp(),by:me.uid}}},{merge:true});await log("grant",{uid:id,n,reason});m.innerHTML=`<span class="ok">Granted ${n} coin${n===1?"":"s"}. The player gets them next time they open Roughly (signed-in players at once, others within a day).</span>`;}

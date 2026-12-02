@@ -14,12 +14,22 @@ await kv("set",{path:"handles/sam_0002",v:{uid:"other",name:"Sam",nameLower:"sam
 const dv=await c.newPage();let answers=[];dv.on("dialog",d=>{if(d.type()==="prompt")d.accept(answers.shift()||"");else{dv.__alert=d.message();d.accept()}});
 await dv.goto("http://127.0.0.1:8772/dev.html");await dv.waitForSelector("[data-t]",{timeout:8000});
 await dv.fill("#q",before);await dv.click("#go");await dv.waitForSelector("[data-ct]");
-answers=["Rust","0001"];await dv.click("[data-ct]");await dv.waitForTimeout(800);
-ok(/Now Rust #0001/.test(await dv.textContent("[data-ct]")),"admin sets Rust #0001 from the Dev page",await dv.textContent("[data-ct]"));
+const msg=()=>dv.textContent("[data-cm]");
+const save=async(n,t)=>{await dv.fill("[data-cn]",n);await dv.fill("[data-cg]",t);await dv.click("[data-cs]");await dv.waitForTimeout(800)};
+await dv.click("[data-ct]");ok(await dv.isVisible("[data-cg]"),"Change opens a form with a Number field (no pop-ups)");
+const pre=await dv.inputValue("[data-cg]");ok(/^\d{4,5}$/.test(pre),"number field prefilled with their current number",pre);
+await dv.fill("[data-cg]","0001");ok((await dv.textContent("[data-cp]")).endsWith("#0001"),"preview shows the new number as you type",await dv.textContent("[data-cp]"));
+await save("Rust","0001");ok(/Now Rust #0001/.test(await msg()),"admin sets Rust #0001 from the Dev page",await msg());
+ok((await dv.textContent(".card .card b"))==="Rust #0001","card heading updates",await dv.textContent(".card .card b"));
 const H=(await kv("get",{path:"handles/rust_0001"})).v;ok(H&&H.uid===uid,"rust_0001 now belongs to that player");ok(!(await kv("get",{path:"handles/"+oldKey})).v,"old number released");
 ok(((await kv("get",{path:"players/"+uid})).v||{}).handle.key==="rust_0001","their profile updated too");
-answers=["Sam","0002"];await dv.click("[data-ct]");await dv.waitForTimeout(800);ok(/already taken/.test(dv.__alert||""),"a name and number someone else has is refused",dv.__alert);
-answers=["Rust","12"];dv.__alert="";await dv.click("[data-ct]");await dv.waitForTimeout(400);ok(/4 or 5 digits/.test(dv.__alert||""),"bad number refused");
+await save("Rust","0007");ok(/Now Rust #0007/.test(await msg())&&!(await kv("get",{path:"handles/rust_0001"})).v,"number alone can be changed again (0001 -> 0007, 0001 released)",await msg());
+await save("Rust","0001");
+await save("Sam","0002");ok(/already taken/.test(await msg()),"a name and number someone else has is refused",await msg());
+await save("Rust","12");ok(/4 or 5 digits/.test(await msg()),"bad number refused",await msg());
+await dv.fill("[data-cg]","ab12x");ok((await dv.inputValue("[data-cg]"))==="12","number field strips letters");
+await dv.setViewportSize({width:390,height:844});await dv.fill("[data-cg]","0001");
+const lay=await dv.evaluate(()=>{const r=e=>document.querySelector(e).getBoundingClientRect();const s=r("[data-cs]"),g=r("[data-cg]");return {fits:s.right<=innerWidth&&g.right<=innerWidth,noHScroll:document.documentElement.scrollWidth<=innerWidth}});ok(lay.fits&&lay.noHScroll,"form fits a 390px phone",lay);
 await dv.screenshot({path:"t-dev-changetag.png"});
 // the player's phone picks it up when the menu opens
 await p.evaluate(()=>{localStorage.removeItem("rq-hchk");openMenu()});await p.waitForFunction(()=>(document.getElementById("hname")||{}).textContent==="Rust #0001",null,{timeout:8000}).catch(()=>{});
