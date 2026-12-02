@@ -162,6 +162,7 @@ button.main svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4;st
 .disp{background:var(--tint);border-radius:18px;padding:12px 16px;text-align:right;margin-bottom:10px;overflow:hidden}
 .disp .ex{font-size:.9rem;color:var(--mut);min-height:1.4em;word-break:break-all}
 .disp .rs{font-size:2rem;font-weight:800;letter-spacing:-1px;color:var(--mar);line-height:1.2;word-break:break-all}
+.disp .rs.rsmsg{font-size:1.15rem;letter-spacing:0;word-break:normal}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .k{height:50px;border:0;border-radius:14px;background:var(--tint);font-size:1.15rem;font-weight:700;cursor:pointer;transition:transform .08s,background .15s}
 .k:active{transform:scale(.94)}
@@ -1644,8 +1645,11 @@ function calcUpd(){
   var s=ex.replace(/[+−×÷]+$/,""),o=(s.match(/\(/g)||[]).length-(s.match(/\)/g)||[]).length;
   var v=s?calcEval(s+Array(Math.max(0,o)+1).join(")")):NaN;
   document.getElementById("ex").textContent=faD(ex)||"\u00a0";
-  document.getElementById("rs").textContent=isFinite(v)?fmtR(v):faD("0");
-  document.getElementById("use").disabled=!(v>0&&v<1e15);
+  var AR=LANG==="ar",dz=!isFinite(v)&&/÷/.test(s)&&s.length>0,u=document.getElementById("use");
+  document.getElementById("rs").textContent=dz?(AR?"لا يمكن القسمة على صفر":"Can’t divide by zero"):isFinite(v)?fmtR(v):faD("0");
+  document.getElementById("rs").classList.toggle("rsmsg",dz);
+  u.disabled=!(v>0&&v<1e15);
+  u.textContent=dz?(AR?"استخدم الناتج كإجابتي":"Use result as my answer"):isFinite(v)&&v<0?(AR?"الإجابة لا يمكن أن تكون سالبة":"Answers can’t be negative"):v>=1e15?(AR?"رقم كبير جداً":"That number’s too big"):(AR?"استخدم الناتج كإجابتي":"Use result as my answer");
   return v}
 function press(k){
   if(k==="C")ex="";
@@ -1786,7 +1790,7 @@ function homeAvg(mine,tries){
   var note=function(t){el=document.getElementById("havg");if(el){el.innerHTML="<span>"+t+"</span>";el.className="hmavg on"}};
   if(tries===0)note(AR?"جارٍ تحميل متوسط اللاعبين…":"Loading players’ average…");
   realDayAvg().then(function(r){el=document.getElementById("havg");if(!el)return;
-    if(r.n>0){el.innerHTML="<span>"+(AR?"متوسط اللاعبين":"Players’ average")+"</span><b>"+faD(r.avg)+PCT()+"</b><i>"+faD(r.n)+(AR?(r.n===1?" لاعب":" لاعبين"):(r.n===1?" player":" players"))+"</i>";el.className="hmavg on"}
+    if(r.n>0){el.innerHTML="<span>"+(AR?"متوسط اللاعبين":"Players’ average")+"</span><b>"+faD(r.avg)+PCT()+"</b><i>"+(r.n===1&&mine&&Math.round(r.avg)===Math.round(mine)?(AR?"أنت أول من لعب اليوم":"Just you so far"):faD(r.n)+(AR?(r.n===1?" لاعب":" لاعبين"):(r.n===1?" player":" players")))+"</i>";el.className="hmavg on"}
     else if(tries<2)setTimeout(function(){homeAvg(mine,tries+1)},2500);
     else note(AR?"لا يوجد لاعبون آخرون بعد. ارجع لاحقاً.":"No other players yet. Check back later.")
   },function(e){var code=String((e&&(e.code||e.message))||"error").replace(/^.*\//,"").slice(0,40)+(e&&e.code&&e.message?": "+String(e.message).replace(/^.*?:\s*/,"").slice(0,70):"");try{console.error("players average:",e)}catch(x){}
@@ -2044,8 +2048,13 @@ function chSelf(d,s,n){var x=load("tk8-s"+d,null);if(!x||x.day!==d||!Array.isArr
   for(var i=0;i<3;i++)if(x.s[i]!==s[i])return false;
   n=cleanName(n||"");return !n||n.toLowerCase()===myName().toLowerCase()}
 function chInfo(){if(bonus)return null;var x=load("rq-ch-"+day,null);if(!x||!Array.isArray(x.s)||x.s.length!==3)return null;if(chSelf(day,x.s,x.n))return null;return {s:x.s,n:cleanName(x.n)||"A friend"}}
-function chEnc(s){try{return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}catch(e){return ""}}
-function chDec(s){try{return decodeURIComponent(escape(atob(String(s).replace(/-/g,"+").replace(/_/g,"/"))))}catch(e){return ""}}
+/* Challenge links carry only the challenger's name and scores, never answers. New links are lightly scrambled ("." + a
+   keyed XOR, then URL-safe base64) so pasting one into a base64 decoder shows nothing readable. NOT real security:
+   the key is in this file. Older plain and base64 links still open. */
+var CHK="roughly-qatar";
+function chX(b){var o="",i;for(i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^((CHK.charCodeAt(i%CHK.length)+i*73)&255));return o}
+function chEnc(s){try{return "."+btoa(chX(unescape(encodeURIComponent(s)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}catch(e){return ""}}
+function chDec(s){try{s=String(s);var x=s.charAt(0)===".";if(x)s=s.slice(1);var b=atob(s.replace(/-/g,"+").replace(/_/g,"/"));return decodeURIComponent(escape(x?chX(b):b))}catch(e){return ""}}
 /* Challenge links. Every ?c= is stripped from the address bar, valid or not. A valid link from an earlier day (past drops
    are locked) opens today's drop with a note instead of being silently ignored; the challenger's scores are never shown. */
 var oldCh=null;
