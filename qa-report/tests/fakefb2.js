@@ -11,7 +11,7 @@ export function getAuth(app){if(!auths.has(app))auths.set(app,{app,_cur:null,_su
 const isMain=a=>a.app.name==="[DEFAULT]";
 function setCur(a,u){a._cur=u;if(isMain(a)){if(u){localStorage.setItem("__fakeuid",u.uid);if(u.isAnonymous)localStorage.removeItem("__fakeg");else localStorage.setItem("__fakeg",u.email)}else{localStorage.removeItem("__fakeuid");localStorage.removeItem("__fakeg")}}a._subs.forEach(f=>f(u));}
 export function onAuthStateChanged(a,cb){a._subs.push(cb);setTimeout(()=>{const id=localStorage.getItem("__fakeuid"),g=localStorage.getItem("__fakeg");if(id&&isMain(a))a._cur=mk(id,!g,g||"");cb(a._cur);},20);}
-export async function signInAnonymously(a){setCur(a,mk("anon"+Math.random().toString(36).slice(2,8),true));return {user:a._cur};}
+export async function signInAnonymously(a){if(window.__hangAnon)return new Promise(()=>{});if(window.__failAnon){const e=new Error("Firebase: Error (auth/network-request-failed).");e.code="auth/network-request-failed";throw e;}setCur(a,mk("anon"+Math.random().toString(36).slice(2,8),true));return {user:a._cur};}
 export class GoogleAuthProvider{setCustomParameters(){}static credentialFromError(e){return e.__cred||null}}
 export async function linkWithPopup(user,p){if(window.__popupError){const e=new Error("x");e.code=window.__popupError;throw e;}
   const em=window.__gEmail||"gee@example.com",acc=(await kv("get",{path:"__gacc"})).v||{};

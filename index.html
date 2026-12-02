@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Roughly Qatar – Daily Estimation Game</title>
-<script>window.RQ_BUILD="2026-12-02.2";</script>
+<script>window.RQ_BUILD="2026-12-03.1";</script>
 <meta name="description" content="A fresh set of three how-many questions about Qatar every day. No exact answers — just reason your way close. What would you have guessed?">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roughly">
@@ -94,6 +94,7 @@ button.main svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4;st
 .pct{display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem;color:var(--mut)}
 .pct b{font-size:1.05rem;color:var(--mar);font-weight:800}
 .note{font-size:.75rem;color:var(--mut);margin:3px 0 0}
+.card.qb .note.asof{color:rgba(255,255,255,.88);font-weight:600}
 .fact{color:var(--mut);font-size:.9rem;margin:14px 0 0}
 .tog{display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;padding:14px 16px;background:var(--tint);border:0;border-radius:16px;font-weight:700;font-size:.9rem;color:var(--mar);cursor:pointer;text-align:left}
 .tog svg{flex:none;width:18px;height:18px;stroke:var(--mar);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
@@ -370,7 +371,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 .linkbox{width:100%;margin-top:12px;border:1.5px solid var(--line);background:var(--tint);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:.82rem;color:var(--ink);resize:none;overflow-wrap:anywhere;line-height:1.45;box-sizing:border-box;-webkit-user-select:all;user-select:all;cursor:text}.err{color:#b3261e;font-size:.82rem;min-height:1.2em;margin:6px 2px 0}
 .chb{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);border-radius:14px;padding:8px 12px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .chb svg{width:16px;height:16px;stroke:var(--mar);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.chb .ct{font-weight:700;font-size:.85rem;color:var(--mar);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chb .ct{font-weight:700;font-size:.85rem;line-height:1.3;color:var(--mar);overflow-wrap:anywhere}
 .h2h{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px}
 .h2h div{text-align:center;background:var(--tint);border-radius:18px;padding:12px 20px;min-width:110px}
 .h2h small{display:block;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;color:var(--mut);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px}
@@ -497,9 +498,13 @@ body:not([data-view=land]) main{min-height:calc(100dvh - 76px);display:flex;flex
 @media (min-width:960px){.card.land>.lhero,.card.land>.lsteps{grid-column:1/-1}.card.land .lsteps{grid-template-columns:repeat(3,1fr)}}
 /* v2: solid coloured question/reveal boards, white text */
 .card.qb{background:linear-gradient(160deg,var(--c),var(--c2));color:#fff;box-shadow:0 20px 46px -14px rgba(var(--cs),.65)}
-.card.qb h2{color:#fff;font-size:2.35rem}
+.card.qb h2{color:#fff;font-size:clamp(1.5rem,min(9.6vw,5.6vh),2.35rem)}
+.card.qb h2.lt{font-size:clamp(1.4rem,min(8.4vw,4.9vh),2.1rem)}
 .card.qb h2.sm{color:#fff;font-size:1.7rem}
 .card.qb .lead,.card.qb .hint{color:#fff;opacity:.82}
+.hint.warn{font-weight:700;opacity:1!important;animation:hshake .3s}
+@keyframes hshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.hint.warn{animation:none}}
 .card.qb .fact{color:#fff;opacity:.92}
 .card.qb .qhead{display:flex;align-items:center;gap:10px}
 .card.qb .catico{flex:none;background:rgba(255,255,255,.2);box-shadow:none}
@@ -520,6 +525,22 @@ body:not([data-view=land]) main{min-height:calc(100dvh - 76px);display:flex;flex
 .golock{display:flex;gap:10px;margin-top:16px;align-items:stretch}
 .golock .icob{flex:none;width:58px;height:58px;margin:0}
 .golock .main{flex:1;margin-top:0}
+/* RTL: forward chevrons point left */
+html[dir=rtl] .mi>svg:last-child,html[dir=rtl] .gbtn>svg:last-child{transform:scaleX(-1)}
+/* Short phones (SE, small Androids, iPhone with browser bars): tighter spacing so the question, answer box and Confirm
+   fit one screen. The "Good to know" note opens below Confirm, so it never pushes the button down. */
+@media (max-height:700px){
+ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+ main{padding-top:10px}
+ .card.qb{padding:18px 18px 20px}
+ .card.qb .qhead{margin-bottom:10px}
+ .card.qb .lead{margin-bottom:10px!important;font-size:.92rem}
+ .card.qb .field input{height:62px;font-size:1.9rem}
+ .card.qb .hint{margin-top:6px}
+ .golock{margin-top:10px}.golock .icob{width:54px;height:54px}
+ .card.qb .hintbox{padding:9px 12px;font-size:.84rem;line-height:1.38;margin-top:10px}
+}
+@media (max-height:600px){.card.qb h2.lt{font-size:clamp(1.3rem,min(7.6vw,4.5vh),2rem)}.card.qb .lead{font-size:.86rem}}
 .card.qb .icob{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.26);color:#fff}
 .card.qb .icob:hover:not(:disabled){background:rgba(255,255,255,.26)}
 .card.qb .icob svg{stroke:#fff}
@@ -552,7 +573,7 @@ body:not([data-view=land]) main{min-height:calc(100dvh - 76px);display:flex;flex
 .gyt{fill:var(--c2)}
 /* reveal graph card + button row */
 .revg{margin:4px 0 12px;padding:8px 10px 6px}
-.revg .pct{color:var(--mut);font-size:.78rem;margin-top:2px}
+.revg .pct{color:var(--mut);font-size:.78rem;margin-top:2px;justify-content:center;gap:.3em;flex-wrap:wrap}
 .revg .pct b{color:var(--mar);font-size:.92rem}
 .revbtns{display:flex;gap:10px;margin-top:4px;align-items:stretch}
 .revbtns .ghost{flex:none;width:auto;height:58px;padding:0 18px;margin-top:0}
@@ -573,6 +594,8 @@ body:not([data-view=land]) main{min-height:calc(100dvh - 76px);display:flex;flex
 .revg{background:none;box-shadow:none;padding:0;margin:2px 0 10px}
 .revg .graph{max-width:none;margin:0 auto}
 .revg .note,.revg .ovl{display:none}
+.samp{display:flex;align-items:center;justify-content:center;gap:5px;margin:3px 0 0;font-size:.68rem;font-weight:600;color:rgba(255,255,255,.85)}
+.samp i{width:8px;height:8px;border-radius:2px;background:#ffd84d;flex:none}
 .card.qb .graph text,.rtop .graph text{fill:rgba(255,255,255,.55)}
 .card.qb .gbar,.rtop .gbar{fill:rgba(255,255,255,.2)}
 .card.qb .gbar2,.rtop .gbar2{fill:rgba(255,255,255,.5)}
@@ -1542,8 +1565,10 @@ function init(){
   if(parseChallenge()){intro=false;ga("challenge_open")}
   var gf=/[?&]gift2=([A-Za-z0-9]{16,32})/.exec(location.search||""),go=/[?&]gift=/.test(location.search||"");
   if(gf||go){window.__rqGift=gf?{id:gf[1]}:{old:1};intro=false;try{window.history.replaceState(null,"",location.pathname)}catch(e){}}
-  var gm=/[?&]g=([0-9a-z]{7})/.exec(location.search||"");
-  if(gm){window.__rqG=gm[1];intro=false;try{window.history.replaceState(null,"",location.pathname)}catch(e){}}
+  // Keep an unclaimed gift id across a reload or a failed connection; it is cleared only once the claim is settled.
+  try{if(gf)sessionStorage.setItem("rq-gift2",gf[1]);else if(!go){var pg=sessionStorage.getItem("rq-gift2");if(pg&&/^[A-Za-z0-9]{16,32}$/.test(pg)){window.__rqGift={id:pg};intro=false}}}catch(e){}
+  var gm=/[?&]g=([0-9a-zA-Z]{7})(?![0-9a-zA-Z])/.exec(location.search||"");
+  if(gm){window.__rqG=gm[1].toLowerCase();intro=false;try{window.history.replaceState(null,"",location.pathname)}catch(e){}}
 }
 var UNITS={
 "kg":[["kg",1],["lb",.45359237],["tonnes",1000]],
@@ -1558,12 +1583,33 @@ function unitByLabel(u,l){var a=unitList(u),i;for(i=0;i<a.length;i++)if(a[i][0]=
 var USYM={kg:1,km:1,kWh:1,QAR:1,lb:1,USD:1,EUR:1,GBP:1,INR:1,PKR:1,PHP:1};
 function uCap(u){u=String(u);return USYM[u]?u:u.charAt(0).toUpperCase()+u.slice(1)}
 function unitOf(q,i){return unitByLabel(q.u,st.un&&st.un[i])}
-function faD(s){return LANG==="ar"?String(s).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(+d)}).replace(/%/g,"٪"):String(s)}
+function faDig(s){return LANG==="ar"?String(s).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(+d)}):String(s)}
+// Arabic display: Arabic digits, and Arabic separators between digits (٥٠٠٬٠٠٠ and ١٫٥), never next to letters or at a sentence end.
+function faD(s){return LANG==="ar"?faDig(String(s).replace(/(\d),(?=\d)/g,"$1٬").replace(/(\d)\.(?=\d)/g,"$1٫")).replace(/%/g,"٪"):String(s)}
+/* Counted nouns with proper singular/plural (Arabic: 1, 2 dual, 3-10 plural, 11+ singular accusative). gen=true gives
+   the genitive dual (يومين) for use after a word like بعد or سلسلة. */
+function nWord(n,en1,enN,a1,a2,a2g,a3,a11,gen){if(LANG!=="ar")return n+" "+(n===1?en1:enN);return n===1?a1:n===2?(gen?a2g:a2):(n<=10?faD(n)+" "+a3:faD(n)+" "+a11)}
+function nMembers(n){return nWord(n,"member","members","عضو واحد","عضوان","عضوين","أعضاء","عضواً")}
+function nDays(n,gen){return nWord(n,"day","days","يوم واحد","يومان","يومين","أيام","يوماً",gen)}
 function toWestern(s){return String(s).replace(/[٠-٩]/g,function(d){return String("٠١٢٣٤٥٦٧٨٩".indexOf(d))}).replace(/٫/g,".").replace(/٬/g,",")}
 function PCT(){return LANG==="ar"?"٪":"%"}
 function fmt(n){var r;if(n>0&&n<1)r=String(parseFloat(n.toPrecision(2)));else if(n>=100)r=Math.round(n).toLocaleString("en-US");else if(n>=10)r=String(Math.round(n*10)/10);else r=String(Math.round(n*100)/100);return faD(r)}
 function short(n){if(n>=1e9)return faD(Math.round(n/1e8)/10)+(LANG==="ar"?" مليار":" billion");if(n>=1e6)return faD(Math.round(n/1e5)/10)+(LANG==="ar"?" مليون":" million");return fmt(n)}
 function words(n){return n>=1e4?short(n):""}
+/* Typed numbers. A comma followed by exactly 3 digits is a thousands separator (1,500 = 1500); any other single comma
+   is the decimal point (1,5 = 1.5). A single dot is always the decimal point (1.5, and 1.500 = 1.5, as before). With both, the last one is the decimal point (1.500,5 = 1500.5 and
+   1,500.5 = 1500.5). Several dots in groups of 3 are thousands (1.500.000). Indian grouping works (1,50,000 = 150000).
+   Anything else is NaN. */
+function parseNum(t){t=String(t||"").replace(/[.,]+$/,"");if(!t||/[^0-9.,]/.test(t))return NaN;
+  var hd=t.indexOf(".")>=0,hc=t.indexOf(",")>=0,dec="",parts;
+  if(hd&&hc)dec=t.lastIndexOf(".")>t.lastIndexOf(",")?".":",";
+  else if(hc){parts=t.split(",");var last=parts[parts.length-1],mid=parts.slice(1,-1);
+    if(last.length>=3&&mid.every(function(p){return p.length>=2})){}           // thousands, incl. Indian 1,50,000
+    else if(last.length<3&&mid.every(function(p){return p.length>=3}))dec=",";  // 1,5 and 1,500,5
+    else return NaN}
+  else if(hd){parts=t.split(".");if(parts.length>2){if(!parts.slice(1).every(function(p){return p.length===3}))return NaN}else dec="."}
+  if(dec){var k=t.lastIndexOf(dec),a=t.slice(0,k),b=t.slice(k+1);if((hd&&hc&&a.indexOf(dec)>=0)||/[.,]/.test(b))return NaN;return parseFloat((a.replace(/[.,]/g,"")||"0")+"."+b)}
+  return parseFloat(t.replace(/[.,]/g,""))}
 function L(x){return Math.log10(x)}
 function ratio(g,q){return g>=q.m?g/q.m:q.m/g}
 function score(g,q){var d=L(ratio(g,q));return Math.max(1,Math.round(100/(1+d*d/.36)))}
@@ -1640,14 +1686,14 @@ document.addEventListener("keydown",function(e){
 function hintCard(h){return "<div class='hi'>"+ICON_BULB+"</div><div class='ht'><b>"+h[0]+"</b>"+h[1]+"</div>"}
 function toolsHtml(n){
   var h=hintPair(ids[n]),shown=st.hu[n]>0?"<div class='hintbox'>"+hintCard(h)+"</div>":"";
-  return "<div id='hb'>"+shown+"</div><div class='golock'><button class='ghost icob' id='bc' aria-label='Calculator and notes'>"+ICON_CALC+"</button><button class='ghost icob' id='bh' aria-label='Good to know'>"+ICON_BULB+"<span></span></button><button class='main' id='go' disabled>"+tr("Confirm")+"</button></div>";
+  return "<div class='golock'><button class='ghost icob' id='bc' aria-label='Calculator and notes'>"+ICON_CALC+"</button><button class='ghost icob' id='bh' aria-label='Good to know'>"+ICON_BULB+"<span></span></button><button class='main' id='go' disabled>"+tr("Confirm")+"</button></div><div id='hb'>"+shown+"</div>";
 }
 function wireTools(n,inp){
   var bh=document.getElementById("bh"),hb=document.getElementById("hb");
   function lab(){bh.disabled=st.hu[n]>0;bh.querySelector("span").textContent=st.hu[n]>0?(LANG==="ar"?"ظهر":"Good to know shown"):tr("Good to know")}
   bh.onclick=function(){
     if(st.hu[n]>0)return;st.hu[n]=1;saveState();
-    var h=hintPair(ids[n]),d=document.createElement("div");d.className="hintbox";d.innerHTML=hintCard(h);hb.appendChild(d);lab()};
+    var h=hintPair(ids[n]),d=document.createElement("div");d.className="hintbox";d.innerHTML=hintCard(h);hb.appendChild(d);lab();setTimeout(function(){try{d.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}},60)};
   document.getElementById("bc").onclick=function(){openSheet(n,inp)};
   lab();
 }
@@ -1757,7 +1803,7 @@ function home(){
     hero="<div class='hmh'><small>"+(AR?"اليوم":"Today")+"</small><div class='hmrow'><div class='hmsc'><b>"+faD(avg)+"</b><i>"+PCT()+"</i></div><div class='hmavg' id='havg'></div></div><div class='hmb'><button class='hmg' id='hbd'>"+(AR?"عرض التفاصيل":"See breakdown")+"</button><button class='hmw' id='hsh'>"+(AR?"شارك":"Share")+"</button></div></div>"+
      "<div class='drop0 nb'><div class='dropin'><small>"+tr("Next drop in")+"</small><b id='cdn'>"+fmtDur(nextMidnight())+"</b></div></div>"}
   else hero="<div class='hmh solo'><button class='hmw' id='hpl'>"+(st.g.length?(AR?"أكمل أسئلة اليوم":"Continue today’s drop"):(AR?"العب أسئلة اليوم":"Play today’s drop"))+"</button></div>";
-  var tiles=hist?"<div class='hmt'><div><span class='hmi f'>"+ICON_FLAME+"</span><p><b>"+faD(stats.streak||0)+"</b><small>"+(AR?"أيام متتالية":"day streak")+"</small></p></div><div><span class='hmi'>"+ICON_COIN+"</span><p><b>"+faD(cn)+"</b><small>"+(AR?"عملات · التالية بعد "+faD(left)+(left===1?" يوم":" أيام"):(cn===1?"coin":"coins")+" · next in "+left+" day"+(left===1?"":"s"))+"</small></p></div></div>":"";
+  var tiles=hist?"<div class='hmt'><div><span class='hmi f'>"+ICON_FLAME+"</span><p><b>"+faD(stats.streak||0)+"</b><small>"+(AR?(function(k){return k===1?"يوم متتالٍ":k===2?"يومان متتاليان":k>=3&&k<=10?"أيام متتالية":"يوماً متتالياً"})(stats.streak||0):"day streak")+"</small></p></div><div><span class='hmi'>"+ICON_COIN+"</span><p><b>"+faD(cn)+"</b><small>"+(AR?(cn===1?"عملة":cn===2?"عملتان":(cn>=3&&cn<=10)||cn===0?"عملات":"عملة")+" · التالية بعد "+nDays(left,true):(cn===1?"coin":"coins")+" · next in "+left+" day"+(left===1?"":"s"))+"</small></p></div></div>":"";
   var week=hist?"<div class='hmw7'><div class='hmwh'><b>"+(AR?"أسبوعك":"Your week")+"</b><span>"+(cnt?(AR?"المتوسط ":"Average ")+faD(Math.round(sum/cnt))+PCT():"")+"</span></div><div class='hmk'>"+w7.map(function(x,k){var d=new Date(x.d*864e5).getUTCDay();return "<div class='"+(k===6?"now":"")+"'><small>"+WD[d]+"</small><b style='"+(x.avg!==null?"background:"+col(x.avg)+";color:#fff":"")+"'>"+(x.avg!==null?faD(x.avg):"–")+"</b></div>"}).join("")+"</div></div>":"";
   var grp=(groupsOn()||!window.RQGroups)?"<div><h3 class='bh' style='margin:6px 0 8px'>"+(AR?"المجموعات":"Groups")+"</h3><div id='hgl'><p class='note'>"+(AR?"جارٍ التحميل…":"Loading…")+"</p></div><div class='shg' style='grid-template-columns:1fr 1fr;margin-top:8px'><button class='shl' id='hgc'>"+(AR?"أنشئ مجموعة":"Create a group")+"</button><button class='shl' id='hgj'>"+(AR?"انضم برمز":"Join with a code")+"</button></div></div>":"";
   mount("<div class='hm'>"+hero+(fin&&!bonus?tiles+coinCard():tiles)+week+grp+"</div>");
@@ -1775,9 +1821,9 @@ function home(){
     window.RQGroups.listGroups().then(function(gs){
       var box=g("hgl");if(!box||tok!==viewTok)return;
       if(!gs.length){box.innerHTML="<p class='note'>"+(AR?"لست في أي مجموعة بعد. أنشئ واحدة وادعُ أصدقاءك.":"You’re not in a group yet. Create one and invite your friends.")+"</p>";return}
-      box.innerHTML="<div class='mis'>"+gs.map(function(x){return "<button class='mi' data-g='"+esc(x.id)+"'>"+ICON_USERS+"<div><b>"+esc(x.name)+"</b><span>"+faD(x.members)+(AR?" أعضاء · المركز ":" members · #")+faD(x.myRank||"-")+"</span></div>"+ICON_R+"</button>"}).join("")+"</div>";
+      box.innerHTML="<div class='mis'>"+gs.map(function(x){return "<button class='mi' data-g='"+esc(x.id)+"'>"+ICON_USERS+"<div><b>"+esc(x.name)+"</b><span>"+nMembers(x.members)+(AR?" · المركز ":" · #")+faD(x.myRank||"-")+"</span></div>"+ICON_R+"</button>"}).join("")+"</div>";
       Array.prototype.forEach.call(box.querySelectorAll("button[data-g]"),function(b){b.onclick=function(){openGroup(b.getAttribute("data-g"))}})
-    },function(){var box=g("hgl");if(box)box.innerHTML=""})}
+    },function(e){if(tok!==viewTok)return;retryBox(g("hgl"),e,AR?"تعذّر تحميل مجموعاتك":"Couldn’t load your groups",function(){var b=g("hgl");if(b)b.innerHTML="<p class='note'>"+(AR?"جارٍ التحميل…":"Loading…")+"</p>";wireG()})})}
   var tries=0,tok0=viewTok,waitG=function(){if(!g("hgl"))return;
     if(window.RQGroups&&window.RQGroups.enabled){wireG();return}
     if((window.RQGroups&&!window.RQGroups.enabled)||tries++>40){var hb=g("hgl");if(hb&&hb.parentNode)hb.parentNode.style.display="none";return}
@@ -1813,7 +1859,8 @@ function coinMenu(){
 function adminCheck(){var u=fbUser();if(!u||u.anon||window.__rqAdmin!==undefined||!window.RQGroups||!window.RQGroups.isAdmin)return;
   window.__rqAdmin=false;window.RQGroups.isAdmin().then(function(a){window.__rqAdmin=!!a;var sh=document.getElementById("sheet");if(a&&sh&&sh.classList.contains("open")&&sh.querySelector("[data-act=groups]"))openMenu()},function(){window.__rqAdmin=undefined})}
 function handleCheck(){if(handleGet()||!window.RQGroups||!window.RQGroups.ensureHandle||handleCheck.busy)return;handleCheck.busy=true;
-  window.RQGroups.ensureHandle().then(function(){handleCheck.busy=false;var el=document.getElementById("hname");if(el&&handleGet())openMenu()},function(){handleCheck.busy=false})}
+  window.RQGroups.ensureHandle().then(function(){handleCheck.busy=false;var el=document.getElementById("hname");if(el&&handleGet())openMenu()},function(e){handleCheck.busy=false;var el=document.getElementById("hname"),AR=LANG==="ar";
+    if(el&&!handleGet()){el.innerHTML=esc(connErr(e)?(AR?"تعذّر الاتصال":"Couldn’t connect"):(AR?"غير متاح":"Not available"))+" <button class='lnk' id='hretry'>"+(AR?"إعادة المحاولة":"Retry")+"</button>";var r=document.getElementById("hretry");if(r)r.onclick=function(){el.textContent="…";handleCheck()}}})}
 function openMenu(){setTimeout(adminCheck,0);setTimeout(handleCheck,0);
   if(handleGet()&&window.RQGroups&&window.RQGroups.checkHandle&&!openMenu.hc){openMenu.hc=1;var before=handleText();window.RQGroups.checkHandle().then(function(){openMenu.hc=0;if(handleText()!==before&&document.getElementById("hname"))openMenu()},function(){openMenu.hc=0})}
   var sh=document.getElementById("sheet"),sc=document.getElementById("scrim");
@@ -1895,7 +1942,15 @@ function chartInner(kind){
     ov="<p class='ovl'>"+(AR?(Math.max(po,pu)<50?"اللاعبون انقسموا على هذا.":po>=pu?po+"٪ من اللاعبين خمّنوا أعلى من اللازم.":pu+"٪ من اللاعبين خمّنوا أقل من اللازم."):(Math.max(po,pu)<50?"Players were split on this one.":po>=pu?po+"% of players guessed too high.":pu+"% of players guessed too low."))+"</p>"}
   var tiny=D.n<5;
   return "<div class='graph'>"+graph()+"</div>"+(tiny?"":"<div class='pct'><span>"+tr("Better than")+"</span><b><span id='pn'>"+faD(0)+"</span>"+(AR?"٪ من اللاعبين":"% of players")+"</b></div>")+ov+
+    (D.fk&&kind==="day"?"<p class='samp'><i></i>"+(AR?"تتضمن إجابات تجريبية (بالأصفر)":"Includes sample answers (yellow)")+"</p>":"")+
     ("<p class='note'>"+(D.n<EARLY?(AR?"أرقام مبكرة. ":"Early numbers. "):"")+(AR?"بناءً على "+D.n.toLocaleString("ar-EG")+" لاعب جاوبوا "+(kind==="q"?"على هذا السؤال":"أسئلة اليوم الثلاثة")+"."+(D.fk?" تتضمن "+faD(D.fk)+" إجابة تجريبية، بالأصفر.":""):"Based on "+D.n.toLocaleString("en-US")+" players who answered "+(kind==="q"?"this question":"today’s three")+"."+(D.fk?" Includes "+D.fk+" sample answers, shown in yellow.":""))+"</p>")}
+/* The results chart is a 300-unit-wide SVG drawn at ~170px on a phone, so its labels would render ~5-7px. Scale the
+   tick labels (and "You") back up to about 10-11px; drop the caption line when there's no room for it. */
+function fixAxis(box){try{var sv=box.querySelector("svg"),w=sv&&sv.getBoundingClientRect().width;if(!w)return;var k=300/w;if(k<=1.05)return;
+  var ax=sv.querySelector(".gax"),cap=sv.querySelector(".gcap"),yt=sv.querySelector("#yt");
+  if(ax)ax.setAttribute("font-size",Math.min(19,10.5*k).toFixed(1));
+  if(cap){if(k>1.4)cap.style.display="none";else cap.setAttribute("font-size",Math.min(12,9.5*k).toFixed(1))}
+  if(yt)yt.setAttribute("font-size",Math.min(16,11*k).toFixed(1))}catch(e){}}
 function chartSlot(kind){
   var A=LANG==="ar";
   return "<div id='cbox' class='gbox'><p class='note'>"+(A?"جارٍ تحميل نتائج اللاعبين الآخرين…":"Loading how other players did…")+"</p></div>"}
@@ -1968,7 +2023,7 @@ function chartLater(kind,qi,s,tok,tries){tries=tries||0;
     if(!o||n<MINN){if(kind==="q"){qNote(box,A?"تظهر المقارنة مع اللاعبين الآخرين عندما يجاوب "+faD(MINN)+" لاعباً. أنت من الأوائل.":"Comparison with other players unlocks once "+MINN+" people have answered. You’re early.");return}box.innerHTML="<p class='note'>"+(A?"تظهر المقارنة مع اللاعبين الآخرين عندما يجاوب "+faD(MINN)+" لاعباً"+(n?" ("+faD(n)+" حتى الآن)":"")+". أنت من الأوائل.":"Comparison with other players unlocks once "+MINN+" people have answered"+(n?" ("+n+" so far)":"")+". You’re early.")+"</p>";return}
     if(kind==="q"&&(o.rs||o.fs)&&drawGuessGraph(box,o,qi))return;
     CD={bins:o.dist,n:n,over:o.over||0,under:o.under||0,fk:o.fk||0,fb:o.fb||null};
-    var pc=pctile(s);box.innerHTML=chartInner(kind);
+    var pc=pctile(s);box.innerHTML=chartInner(kind);fixAxis(box);
     if(kind==="day"){var pl=document.getElementById("pill");if(pl&&n>=5){pl.textContent=LANG==="ar"?"أفضل "+faD(100-pc)+"٪":"Top "+(100-pc)+"%";pl.style.display=""}}
     animate(s,pc,"graph")
   }).catch(function(e){
@@ -1991,20 +2046,27 @@ function chSelf(d,s,n){var x=load("tk8-s"+d,null);if(!x||x.day!==d||!Array.isArr
 function chInfo(){if(bonus)return null;var x=load("rq-ch-"+day,null);if(!x||!Array.isArray(x.s)||x.s.length!==3)return null;if(chSelf(day,x.s,x.n))return null;return {s:x.s,n:cleanName(x.n)||"A friend"}}
 function chEnc(s){try{return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}catch(e){return ""}}
 function chDec(s){try{return decodeURIComponent(escape(atob(String(s).replace(/-/g,"+").replace(/_/g,"/"))))}catch(e){return ""}}
+/* Challenge links. Every ?c= is stripped from the address bar, valid or not. A valid link from an earlier day (past drops
+   are locked) opens today's drop with a note instead of being silently ignored; the challenger's scores are never shown. */
+var oldCh=null;
 function parseChallenge(){
   var raw=/[?&]c=([^&#]+)/.exec(location.search||"");if(!raw)return false;
+  var strip=function(){try{window.history.replaceState(null,"",location.pathname)}catch(e){}};strip();
   var v=raw[1],dec;
   if(/^\d{4,6}\.\d{1,3}-\d{1,3}-\d{1,3}/.test(v)){try{dec=decodeURIComponent(v)}catch(e){dec=v}}
   else{dec=chDec(v)}
   if(!dec)return false;
   var m=/^(\d{4,6})\.(\d{1,3})-(\d{1,3})-(\d{1,3})(?:\.([\s\S]*))?$/.exec(dec);if(!m)return false;
   var d=parseInt(m[1],10),s=[m[2],m[3],m[4]].map(function(v){return parseInt(v,10)}),n="";
-  if(!(d>=START&&d<=today)||(!ARCHIVE_OPEN&&d!==today)||s.some(function(v){return v<1||v>100}))return false;
+  if(!(d>=START&&d<=today)||s.some(function(v){return v<1||v>100}))return false;
   try{n=cleanName(m[5]||"")}catch(e){}
+  if(!ARCHIVE_OPEN&&d!==today){if(chSelf(d,s,n))return false;oldCh={n:n,d:d};bonus=null;selectDay(today);return true}
   if(!chSelf(d,s,n))save("rq-ch-"+d,{s:s,n:n});bonus=null;selectDay(d);
-  try{window.history.replaceState(null,"",location.pathname)}catch(e){}
   return true}
+function oldChText(){if(!oldCh)return "";var AR=LANG==="ar",nm=oldCh.n||(AR?"صديقك":"Your friend");
+  return AR?"تحدّي "+nm+" كان لأسئلة يوم "+dlabel(oldCh.d)+". هذه أسئلة اليوم، أرسل له تحدّيك.":nm+"’s challenge was for the "+dlabel(oldCh.d)+" drop. Here’s today’s, send them yours."}
 function chBanner(n){if(bonus&&n===0&&st.g.length===0)return "<div class='chb'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3'/></svg><span class='ct'>"+(st.bd?(LANG==="ar"?"جولة إضافية · أسئلة يوم "+dlabel(st.bd):"Bonus game · questions from the "+dlabel(st.bd)+" drop"):(LANG==="ar"?"جولة إضافية · أسئلة جديدة":"Bonus game · three fresh questions"))+"</span></div>";var c=n===0&&st.g.length===0?chInfo():null;
+  if(!c&&oldCh&&n===0&&st.g.length===0&&day===today)return "<div class='chb'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3'/></svg><span class='ct'>"+esc(oldChText())+"</span></div>";
   return c?"<div class='chb'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3'/></svg><span class='ct'>"+esc(c.n)+(LANG==="ar"?" يتحداك":" challenged you")+"</span></div>":""}
 function h2h(avg){
   var c=chInfo();if(!c)return "";
@@ -2029,7 +2091,7 @@ function menuRows(){
   "<button class='mi' data-act='groups'>"+ICON_USERS+"<div><b>"+(AR?"المجموعات":"Groups")+"</b><span>"+(AR?"نافس أصدقاءك على لوحة أسبوعية":"Race friends on a weekly leaderboard")+"</span></div>"+ICON_R+"</button>"+
   "<button class='mi' data-act='lang'>"+ICON_LANG+"<div><b>"+(AR?"English":"العربية")+"</b><span>"+(AR?"Switch to English":"Switch to Arabic")+"</span></div>"+ICON_R+"</button>"+
   (gu&&window.__rqAdmin?"<button class='mi' data-act='dev'>"+ICON_DEV+"<div><b>Dev</b><span>Players, coins, gift links, activity, analytics</span></div>"+ICON_R+"</button>":"")+"</div>"+
-  (u?"<p class='pidl'>"+(AR?"اسمك في اللعبة":"Player name")+" <b dir='auto' id='hname'>"+(handleGet()?esc(handleText()):"…")+"</b> <button class='lnk' data-act='editname'>"+(AR?"تعديل":"Edit")+"</button>"+(handleGet()?" <button class='lnk' data-act='copyid'>"+(AR?"نسخ":"Copy")+"</button>":"")+"</p>":"")}
+  (u?"<p class='pidl'>"+(AR?"اسمك في اللعبة":"Player name")+" <b dir='auto' id='hname'>"+(handleGet()?esc(handleText(null,true)):"…")+"</b> <button class='lnk' data-act='editname'>"+(AR?"تعديل":"Edit")+"</button>"+(handleGet()?" <button class='lnk' data-act='copyid'>"+(AR?"نسخ":"Copy")+"</button>":"")+"</p>":"")}
 var __sf=0;
 function fitSheet(){return;var sh=document.getElementById("sheet");if(!sh||!sh.classList.contains("open"))return;
   if(__sf)clearTimeout(__sf);
@@ -2102,11 +2164,18 @@ function myName(){return cleanName((load("rq-name",{})||{}).n)}
 /* ===== Player names, e.g. "Sara #4821". The player picks the name (the same one friends see in groups and
    challenges); a tag is added so names never clash. The pair is claimed once in Firestore handles/{name}_{tag}
    (one small write when set or changed) and carried across devices by Google sign-in. No name yet = "Player #1234". */
-var BADW=["fuck","shit","bitch","cunt","nigg","fag","whore","slut","dick","pussy","asshole","porn","nazi","rape","admin","roughly","moderator","كس","زب","شرموط","قحب","منيك","نيك","طيز","عرص","خول","زامل"];
+/* Blocked names. Long, unambiguous words are matched anywhere in the name (BADW); short or ambiguous ones only as a whole
+   word (BADW_W), so real names like Khawla (خولة), Zubair, Shital, Dickson, Draper, Nazir or Scunthorpe are fine. */
+var BADW=["fuck","nigg","whore","asshole","bitch","pussy","porn","admin","roughly","moderator","شرموط","قحب","منيك","عرص"];
+var BADW_W=["shit","cunt","dick","fag","slut","nazi","rape","ass","كس","زب","نيك","طيز","خول"];
 function handleGet(){var h=load("rq-handle",null);return h&&h.name&&h.tag?h:null}
-function handleText(h){h=h||handleGet();return h?h.name+" #"+h.tag:""}
+// disp=true: what the player sees (the automatic "Player #1234" reads "لاعب #1234" in Arabic). Copy and search use the stored text.
+function handleText(h,disp){h=h||handleGet();if(!h)return "";return (disp&&LANG==="ar"&&h.name==="Player"?"لاعب":h.name)+" #"+h.tag}
 function nameProblem(n){var AR=LANG==="ar";n=cleanName(n);if(n.length<2)return AR?"اكتب حرفين على الأقل.":"Use at least 2 letters.";
-  var l=n.toLowerCase().replace(/[\s._'-]/g,"");for(var i=0;i<BADW.length;i++)if(l.indexOf(BADW[i])>=0)return AR?"اختر اسماً آخر.":"Please pick a different name.";return ""}
+  var low=n.toLowerCase(),joined=low.replace(/[\s._'-]/g,""),i,no=AR?"اختر اسماً آخر.":"Please pick a different name.";
+  for(i=0;i<BADW.length;i++)if(joined.indexOf(BADW[i])>=0)return no;
+  var words=low.split(/[\s._'-]+/).filter(Boolean).map(function(w){return w.replace(/^ال(?=..)/,"")});words.push(joined);
+  for(i=0;i<words.length;i++)if(BADW_W.indexOf(words[i])>=0)return no;return ""}
 function openName(){var AR=LANG==="ar",g=function(i){return document.getElementById(i)},h=handleGet(),cur=h&&!h.auto?h.name:myName();
   sheetShell(AR?"اسمك في اللعبة":"Your player name","<p class='sub'>"+(AR?"يراه أصدقاؤك في المجموعات والتحديات. نضيف رقماً حتى لا يتكرر اسمان.":"Friends see it in groups and challenges. We add a number so no two names clash.")+"</p>"+
     "<input id='hn' class='inp' maxlength='20' autocomplete='off' placeholder='"+(AR?"مثلاً: سارة":"e.g. Sara")+"'><p class='err' id='he'></p>"+
@@ -2115,7 +2184,7 @@ function openName(){var AR=LANG==="ar",g=function(i){return document.getElementB
   var go=function(){var n=cleanName(g("hn").value),pr=nameProblem(n);if(pr){g("he").textContent=pr;return}
     if(!groupsOn()){g("he").textContent=AR?"غير متاح الآن. جرّب بعد قليل.":"Not available right now. Try again in a moment.";return}
     g("hs").disabled=true;g("he").textContent="";
-    window.RQGroups.claimHandle(n).then(function(nh){openMenu();toast((AR?"اسمك الآن ":"You’re now ")+handleText(nh))},function(e){g("hs").disabled=false;g("he").textContent=(e&&e.message)||(AR?"تعذّر الحفظ. جرّب مرة أخرى.":"Couldn’t save. Try again.")})};
+    window.RQGroups.claimHandle(n).then(function(nh){openMenu();toast((AR?"اسمك الآن ":"You’re now ")+handleText(nh,true))},function(e){g("hs").disabled=false;g("he").textContent=errText(e,AR?"تعذّر الحفظ. جرّب مرة أخرى.":"Couldn’t save. Try again.")})};
   g("hs").onclick=go;g("hn").onkeydown=function(e){if(e.key==="Enter")go()}}
 function chLink(){if(bonus)return "https://"+SITE;var n=myName();return "https://"+SITE+"?c="+chEnc(day+"."+st.s.join("-")+(n?"."+n:""))}
 function shareText(tot){
@@ -2177,6 +2246,10 @@ window.RQ_dayAvg=function(d){var x=load("tk8-s"+d,null);if(!x||x.day!==d||!Array
 window.RQ_answers=function(){var x=load("tk8-s"+today,null),o=[],i;if(!x||x.day!==today||!Array.isArray(x.s)||!Array.isArray(x.ids))return o;for(i=0;i<x.s.length&&i<3;i++){var q=Q[x.ids[i]];if(q&&x.g[i]>0)o.push({day:today,qi:x.ids[i],s:x.s[i],r:Math.round(L(x.g[i]/q.m)*1000)/1000})}return o};
 window.RQ_todayAvg=function(){var x=load("tk8-s"+today,null);if(!x||x.day!==today||!Array.isArray(x.s)||x.s.length!==3)return 0;return Math.round((x.s[0]+x.s[1]+x.s[2])/3)};
 window.RQ_onGroupsReady=function(){try{groupNudge()}catch(e){}};
+/* Connection problems (sign-in blocked, offline, a call that took too long) get one friendly message with a Retry button. */
+function connErr(e){var c=(e&&e.code)||"",m=(e&&e.message)||"";return !e||c==="rq-timeout"||/^auth\//.test(c)||c==="unavailable"||c==="deadline-exceeded"||/network|offline|timeout|failed to fetch/i.test(m)}
+function errText(e,fb){var AR=LANG==="ar";if(connErr(e))return AR?"تعذّر الاتصال. تحقّق من اتصالك وجرّب مرة أخرى.":"Couldn’t connect. Check your connection and try again.";return (e&&e.message)||fb}
+function retryBox(box,e,fb,again){var AR=LANG==="ar";if(!box)return;box.innerHTML="<p class='err' style='text-align:center'>"+esc(errText(e,fb))+"</p><button class='ghost' data-retry style='width:100%;margin:0 0 10px'>"+(AR?"إعادة المحاولة":"Retry")+"</button>";box.querySelector("[data-retry]").onclick=again}
 function openGroups(){
   var AR=LANG==="ar";
   if(!groupsOn()){sheetShell(AR?"المجموعات":"Groups","<p class='sub'>"+(AR?"المجموعات غير مُفعَّلة بعد. ستصبح متاحة عند إطلاق اللعبة، لتنافس أصدقاءك على لوحة أسبوعية.":"Groups aren’t switched on yet. They arrive when the game goes live, so you can race friends on a weekly leaderboard.")+"</p>"+(AR?"":"")+ "<button class='ghost' id='gbk' style='width:100%;margin-top:12px'>"+(AR?"رجوع":"Back")+"</button>");var bk=document.getElementById("gbk");if(bk)bk.onclick=openMenu;return}
@@ -2187,9 +2260,9 @@ function openGroups(){
   window.RQGroups.listGroups().then(function(gs){
     var box=document.getElementById("glist");if(!box)return;
     if(!gs.length){box.innerHTML="<p class='note'>"+(AR?"لست في أي مجموعة بعد. أنشئ واحدة وادعُ أصدقاءك.":"You’re not in a group yet. Create one and invite your friends.")+"</p>";return}
-    box.innerHTML="<div class='mis'>"+gs.map(function(g){return "<button class='mi' data-g='"+esc(g.id)+"'>"+ICON_USERS+"<div><b>"+esc(g.name)+"</b><span>"+faD(g.members)+(AR?" أعضاء · المركز ":" members · #")+faD(g.myRank||"-")+"</span></div>"+ICON_R+"</button>"}).join("")+"</div>";
+    box.innerHTML="<div class='mis'>"+gs.map(function(g){return "<button class='mi' data-g='"+esc(g.id)+"'>"+ICON_USERS+"<div><b>"+esc(g.name)+"</b><span>"+nMembers(g.members)+(AR?" · المركز ":" · #")+faD(g.myRank||"-")+"</span></div>"+ICON_R+"</button>"}).join("")+"</div>";
     Array.prototype.forEach.call(box.querySelectorAll("button[data-g]"),function(b){b.onclick=function(){openGroup(b.getAttribute("data-g"))}});
-  },function(e){var box=document.getElementById("glist");if(box)box.innerHTML="<p class='err'>"+esc((e&&e.message)||"Couldn’t load your groups")+"</p>"});
+  },function(e){retryBox(document.getElementById("glist"),e,AR?"تعذّر تحميل مجموعاتك":"Couldn’t load your groups",openGroups)});
 }
 function openGroupCreate(){var AR=LANG==="ar",g=function(i){return document.getElementById(i)};
   sheetShell(AR?"أنشئ مجموعة":"Create a group",
@@ -2199,8 +2272,10 @@ function openGroupCreate(){var AR=LANG==="ar",g=function(i){return document.getE
   g("gnm").value=myName();g("gbk").onclick=openGroups;
   g("gok").onclick=function(){var nm=cleanName(g("gcn").value),yn=cleanName(g("gnm").value);
     if(!nm){g("ge").textContent=AR?"اكتب اسم المجموعة.":"Enter a group name.";return}
+    var gp=nameProblem(nm);if(gp&&nm.length>=2){g("ge").textContent=AR?"اختر اسماً آخر للمجموعة.":"Please pick a different group name.";return}
+    if(yn){var np=nameProblem(yn);if(np){g("ge").textContent=np;return}}
     if(yn)save("rq-name",{n:yn});g("gok").disabled=true;
-    window.RQGroups.createGroup(nm).then(function(r){openGroup(r.id)},function(e){g("ge").textContent=(e&&e.message)||"Couldn’t create";g("gok").disabled=false})};
+    window.RQGroups.createGroup(nm).then(function(r){openGroup(r.id)},function(e){if(!g("ge"))return;g("ge").textContent=errText(e,AR?"تعذّر الإنشاء":"Couldn’t create the group");g("gok").disabled=false;g("gok").textContent=AR?"إعادة المحاولة":"Try again"})};
   setTimeout(function(){try{g("gcn").focus()}catch(e){}},300);
 }
 function openGroupJoin(prefill){var AR=LANG==="ar",g=function(i){return document.getElementById(i)};
@@ -2211,8 +2286,9 @@ function openGroupJoin(prefill){var AR=LANG==="ar",g=function(i){return document
   g("gjc").value=prefill||"";g("gjn").value=myName();g("gbk").onclick=openGroups;
   g("gok").onclick=function(){var raw=g("gjc").value.trim().toLowerCase(),m=/[?&]g=([0-9a-z]{7})/.exec(raw)||/([0-9a-z]{7})\s*$/.exec(raw),id=m?m[1]:raw,yn=cleanName(g("gjn").value);
     if(!/^[0-9a-z]{7}$/.test(id)){g("ge").textContent=AR?"رمز غير صحيح.":"That code doesn’t look right.";return}
+    if(yn){var np=nameProblem(yn);if(np){g("ge").textContent=np;return}}
     if(yn)save("rq-name",{n:yn});g("gok").disabled=true;
-    window.RQGroups.joinGroup(id,yn).then(function(r){openGroup(r.id)},function(e){g("ge").textContent=(e&&e.message)||"Couldn’t join";g("gok").disabled=false})};
+    window.RQGroups.joinGroup(id,yn).then(function(r){openGroup(r.id)},function(e){if(!g("ge"))return;g("ge").textContent=errText(e,AR?"تعذّر الانضمام":"Couldn’t join");g("gok").disabled=false;g("gok").textContent=AR?"إعادة المحاولة":"Try again"})};
   setTimeout(function(){try{g("gjc").focus()}catch(e){}},300);
 }
 function openGroup(id,cb){var AR=LANG==="ar";
@@ -2230,7 +2306,7 @@ function openGroup(id,cb){var AR=LANG==="ar";
       WKH={total:AR?"الأسبوع":"Week",avg:AR?"متوسط الأسبوع":"Week avg","var":AR?"مقابل المجموعة":"vs group"};
     var lbt="<div class='lbm' role='tablist'>"+MODES.map(function(m){return "<button role='tab' aria-selected='"+(m[0]===mode)+"' class='"+(m[0]===mode?"on":"")+"' data-gm='"+m[0]+"'>"+m[1]+"</button>"}).join("")+"</div>",
       lbh="<div class='lbr lbh'><span class='rk'></span><span class='nm'></span><span class='td'>"+(AR?"اليوم":"Today")+"</span><span class='pts'>"+WKH[mode]+"</span></div>";
-    box.innerHTML="<div class='shp' style='background:linear-gradient(135deg,var(--c),var(--c2))'><small>"+(AR?"هذا الأسبوع":"This week")+"</small><b>"+esc(b.name)+"</b><span>"+faD(b.members)+(AR?" أعضاء":" members")+"</span></div>"+
+    box.innerHTML="<div class='shp' style='background:linear-gradient(135deg,var(--c),var(--c2))'><small>"+(AR?"هذا الأسبوع":"This week")+"</small><b>"+esc(b.name)+"</b><span>"+nMembers(b.members)+"</span></div>"+
       lbt+"<div class='lbd'>"+(rows?(lbh+rows):"<p class='note' style='text-align:center'>"+(AR?"لا نتائج بعد هذا الأسبوع. العب لتظهر!":"No scores yet this week. Play to get on the board!")+"</p>")+"</div>"+
       "<p class='note' style='text-align:center;margin:0 0 12px'>"+(AR?"المجموع يُصفَّر كل أحد.":"Totals reset every Sunday.")+"</p>"+
       "<button class='main' id='ginv'>"+(AR?"ادعُ أصدقاء":"Invite friends")+"</button>"+
@@ -2249,13 +2325,13 @@ function openGroup(id,cb){var AR=LANG==="ar";
   }
   if(cb){paint(cb);return}
   sheetShell(AR?"المجموعة":"Group","<div id='gbox'><p class='note'>"+(AR?"جارٍ التحميل…":"Loading…")+"</p></div>");
-  Promise.race([window.RQGroups.board(id),new Promise(function(_,rej){setTimeout(function(){rej(new Error("__slow__"))},7000)})]).then(paint,function(e){var box=document.getElementById("gbox");if(!box)return;var slow=e&&e.message==="__slow__";box.innerHTML="<p class='"+(slow?"note":"err")+"' style='text-align:center'>"+(slow?(AR?"يستغرق وقتاً أطول من المعتاد. تحقّق من اتصالك.":"Taking longer than usual. Check your connection."):esc((e&&e.message)||"Couldn’t load the group"))+"</p><button class='main' id='gretry'>"+(AR?"إعادة المحاولة":"Retry")+"</button><button class='ghost' id='gbk2' style='width:100%;margin-top:10px'>"+(AR?"رجوع":"Back")+"</button>";document.getElementById("gretry").onclick=function(){openGroup(id)};document.getElementById("gbk2").onclick=openGroups});
+  Promise.race([window.RQGroups.board(id),new Promise(function(_,rej){setTimeout(function(){rej(new Error("__slow__"))},7000)})]).then(paint,function(e){var box=document.getElementById("gbox");if(!box)return;var slow=e&&e.message==="__slow__";box.innerHTML="<p class='"+(slow?"note":"err")+"' style='text-align:center'>"+(slow?(AR?"يستغرق وقتاً أطول من المعتاد. تحقّق من اتصالك.":"Taking longer than usual. Check your connection."):esc(errText(e,AR?"تعذّر تحميل المجموعة":"Couldn’t load the group")))+"</p><button class='main' id='gretry'>"+(AR?"إعادة المحاولة":"Retry")+"</button><button class='ghost' id='gbk2' style='width:100%;margin-top:10px'>"+(AR?"رجوع":"Back")+"</button>";document.getElementById("gretry").onclick=function(){openGroup(id)};document.getElementById("gbk2").onclick=openGroups});
 }
 function confirmRemove(id,gname,who,nm){var AR=LANG==="ar",g=function(i){return document.getElementById(i)};
   sheetShell(AR?"إزالة عضو":"Remove member","<p class='sub'>"+(AR?"إزالة <b>"+esc(nm)+"</b> من «"+esc(gname)+"»؟ تبقى نتائجه السابقة في سجل المجموعة، ولن يستطيع العودة برابط الدعوة.":"Remove <b>"+esc(nm)+"</b> from “"+esc(gname)+"”? Their past scores stay in the group’s history, and they can’t rejoin with the invite link.")+"</p>"+
     "<p class='err' id='ge'></p><button class='main danger' id='rmy'>"+(AR?"إزالة":"Remove")+"</button><button class='ghost' id='rmn' style='width:100%;margin-top:10px'>"+(AR?"إلغاء":"Cancel")+"</button>");
   g("rmn").onclick=function(){openGroup(id)};
-  g("rmy").onclick=function(){g("rmy").disabled=true;window.RQGroups.removeMember(id,who).then(function(){openGroup(id)},function(e){g("rmy").disabled=false;g("ge").textContent=(e&&e.message)||(AR?"تعذّرت الإزالة. جرّب مرة أخرى.":"Couldn’t remove them. Try again.")})}}
+  g("rmy").onclick=function(){g("rmy").disabled=true;window.RQGroups.removeMember(id,who).then(function(){openGroup(id)},function(e){g("rmy").disabled=false;g("ge").textContent=errText(e,AR?"تعذّرت الإزالة. جرّب مرة أخرى.":"Couldn’t remove them. Try again.")})}}
 function openInvite(id,name){var AR=LANG==="ar",e=encodeURIComponent,g=function(i){return document.getElementById(i)};
   var link="https://"+SITE+"?g="+id;
   var msg=(AR?"انضم لمجموعتي في Roughly "+COUNTRY+" ونشوف مين يكسب هذا الأسبوع: ":"Join my group on Roughly "+COUNTRY+" and let’s see who wins this week: ")+link+(AR?"\nأو استخدم الرمز: ":"\nOr use the code: ")+id;
@@ -2263,7 +2339,7 @@ function openInvite(id,name){var AR=LANG==="ar",e=encodeURIComponent,g=function(
     "<p class='sub'>"+(AR?"أي شخص يفتح الرابط ينضم إلى «"+esc(name)+"».":"Anyone who opens this link joins “"+esc(name)+"”.")+"</p>"+
     "<textarea id='nt' class='linkbox' readonly rows='2' aria-label='"+(AR?"رابط الدعوة":"Invite link")+"'></textarea>"+
     "<p class='note' style='margin:6px 2px 10px;text-align:center'>"+(AR?"اضغط مطوّلاً على الرابط لنسخه، أو استخدم الزر.":"Press and hold the link to copy — or use the button.")+"</p>"+
-    "<button class='main' id='cp'>"+(AR?"انسخ إلى الحافظة":"Copy to clipboard")+"</button>"+
+    "<button class='main' id='ginvcp'>"+(AR?"انسخ إلى الحافظة":"Copy to clipboard")+"</button>"+
     "<div class='shg' style='margin-top:10px'><a class='shl' id='wa' target='_blank' rel='noopener noreferrer'>WhatsApp</a><a class='shl' id='tg' target='_blank' rel='noopener noreferrer'>Telegram</a><a class='shl' id='tw' target='_blank' rel='noopener noreferrer'>X</a></div>"+
     (navigator.share?"<button class='ghost' id='nat' style='width:100%;margin-top:10px'>"+(AR?"خيارات أكثر":"More options")+"</button>":"")+
     "<div class='gcode'><small>"+(AR?"رمز المجموعة":"Group code")+"</small><b id='gcd' dir='ltr'>"+esc(id)+"</b><button class='shl' id='gcc'>"+(AR?"انسخ الرمز":"Copy code")+"</button></div>"+
@@ -2272,7 +2348,7 @@ function openInvite(id,name){var AR=LANG==="ar",e=encodeURIComponent,g=function(
   g("gcc").onclick=function(){var b=g("gcc");copyText(id,null,function(ok){b.textContent=ok?(AR?"تم النسخ":"Copied!"):id;if(ok){b.classList.add("copok");setTimeout(function(){b.classList.remove("copok");b.textContent=(AR?"انسخ الرمز":"Copy code")},1700)}})};
   var ta=g("nt");ta.value=link;ta.onclick=function(){try{ta.focus();ta.select()}catch(x){}};
   g("wa").href="https://wa.me/?text="+e(msg);g("tg").href="https://t.me/share/url?url="+e(link)+"&text="+e(AR?"انضم لمجموعتي في Roughly":"Join my group on Roughly");g("tw").href="https://twitter.com/intent/tweet?text="+e(msg);
-  g("cp").onclick=function(){copyText(link,ta,function(ok){var b=g("cp");b.textContent=ok?(AR?"تم النسخ":"Copied!"):(AR?"حدّد الرابط بالأعلى وانسخه":"Select the link above to copy");if(ok){b.classList.add("copok");setTimeout(function(){b.classList.remove("copok");b.textContent=(AR?"انسخ إلى الحافظة":"Copy to clipboard")},1700)}})};
+  g("ginvcp").onclick=function(){copyText(link,ta,function(ok){var b=g("ginvcp");b.textContent=ok?(AR?"تم النسخ":"Copied!"):(AR?"حدّد الرابط بالأعلى وانسخه":"Select the link above to copy");if(ok){b.classList.add("copok");setTimeout(function(){b.classList.remove("copok");b.textContent=(AR?"انسخ إلى الحافظة":"Copy to clipboard")},1700)}})};
   if(g("nat"))g("nat").onclick=function(){try{navigator.share({title:"Roughly "+COUNTRY,text:msg}).catch(function(){})}catch(e){}};
   g("gbk").onclick=function(){openGroup(id)};
 }
@@ -2294,15 +2370,15 @@ window.RQ_inviteFlow=function(id){
   function bad(msg,retry){invPending(retry?id:null);if(!g("gjn"))return;
     sheetShell(T,"<p class='sub'>"+msg+"</p>"+(retry?"<button class='ghost' id='grt' style='width:100%;margin-bottom:10px'>"+(AR?"إعادة المحاولة":"Try again")+"</button>":"")+"<button class='main' id='gpl'>"+(AR?"العب أسئلة اليوم":"Play today’s drop")+"</button>");
     g("gpl").onclick=function(){invPending(null);intoGame()};if(g("grt"))g("grt").onclick=function(){window.RQ_inviteFlow(id)}}
-  function join(){var b=g("gok");if(!b)return;var yn=cleanName(g("gjn").value);if(yn)save("rq-name",{n:yn});b.disabled=true;b.textContent=AR?"جارٍ الانضمام…":"Joining…";
+  function join(){var b=g("gok");if(!b)return;var yn=cleanName(g("gjn").value);if(yn){var np=nameProblem(yn);if(np){g("ge").textContent=np;return}}if(yn)save("rq-name",{n:yn});b.disabled=true;b.textContent=AR?"جارٍ الانضمام…":"Joining…";
     window.RQGroups.joinGroup(id,yn,meta).then(function(r){invPending(null);intoGame();toast(AR?"انضممت إلى «"+r.name+"»":"You joined “"+r.name+"”");try{window.RQGroups.board(id).catch(function(){})}catch(e){}},
-      function(e){var b2=g("gok");if(!b2)return;b2.disabled=false;b2.textContent=label();g("ge").textContent=(e&&e.message)||(AR?"تعذّر الانضمام. تحقّق من اتصالك وجرّب مرة أخرى.":"Couldn’t join. Check your connection and try again.")})}
+      function(e){var b2=g("gok");if(!b2)return;b2.disabled=false;b2.textContent=label();g("ge").textContent=errText(e,AR?"تعذّر الانضمام. تحقّق من اتصالك وجرّب مرة أخرى.":"Couldn’t join. Check your connection and try again.");b2.textContent=AR?"إعادة المحاولة":"Try again"})}
   g("gok").onclick=function(){if(meta)join();else{want=true;g("gok").disabled=true;g("gok").textContent=AR?"جارٍ الانضمام…":"Joining…"}};
   function got(m){meta=m;if(!g("ivn"))return;
     if(m.removed){bad(AR?"أزالك منشئ هذه المجموعة، لذا لا يعمل هذا الرابط معك.":"The group’s creator removed you, so this invite doesn’t work for you.");return}
     if(m.isMember){invPending(null);intoGame();toast(AR?"أنت في «"+m.name+"» بالفعل":"You’re already in “"+m.name+"”");return}
     if(m.members>=200){bad(AR?"هذه المجموعة ممتلئة.":"This group is full.");return}
-    g("ivn").textContent=m.name;g("ivm").textContent=faD(m.members)+(AR?" أعضاء":" members");
+    g("ivn").textContent=m.name;g("ivm").textContent=nMembers(m.members);
     if(want)join();else{g("gok").textContent=label();g("gok").disabled=false}}
   function fail(e){var gone=e&&/No group|look right/.test(e.message||"");
     bad(gone?(AR?"رابط الدعوة هذا لا يعمل. اطلب من صديقك رابطاً جديداً.":"This invite link doesn’t work. Ask your friend for a new one."):(AR?"تعذّر تحميل الدعوة. تحقّق من اتصالك.":"Couldn’t load the invite. Check your connection."),!gone)}
@@ -2354,7 +2430,7 @@ function qF(q){return LANG==="ar"&&q.ar&&q.ar.f?q.ar.f:q.f}
 function qS(q){return LANG==="ar"&&q.ar&&q.ar.s?q.ar.s:q.s}
 function qUL(q,ul){return LANG==="ar"&&q.ar&&q.ar.u?q.ar.u:uCap(ul)}
 function hintPair(i){var h=HINTS[i];if(!h)return [LANG==="ar"?"للعلم":"Good to know",""];return LANG==="ar"&&h[2]?["للعلم",h[2]]:h}
-function render(){
+function render(){if(window.RQ_reloadDue){var rl=window.RQ_reloadDue;window.RQ_reloadDue=null;rl();return}
   cancelAnimationFrame(raf);viewTok++;
   var n=st.g.length;
   document.body.setAttribute("data-view",intro?(landOn?"land":"home"):"play");document.body.classList.toggle("fit",!intro&&!(n>=3&&!st.r));side();
@@ -2385,27 +2461,43 @@ function typePlaceholder(inp){
 }
 function ask(n){
   var q=Q[ids[n]];var tools=toolsHtml(n);ex="";
-  mount("<div class='qhead'>"+seg(n)+"<span class='catico'>"+(ICONS[q.c]||ICONS["Everyday Qatar"])+"</span></div>"+chBanner(n)+"<h2 dir='auto'>"+qT(q)+"</h2><p class='lead' style='margin-bottom:18px'>"+(q.c==="Facts"?(LANG==="ar"?"لهذا السؤال جواب صحيح. خمّن أقرب رقم.":"This one has a real answer. Guess the closest number."):tr(q.c==="Doha life"?"No exact answer. Funny Doha logic encouraged.":"No exact answer. Use logic, then commit."))+"</p>"+
+  mount("<div class='qhead'>"+seg(n)+"<span class='catico'>"+(ICONS[q.c]||ICONS["Everyday Qatar"])+"</span></div>"+chBanner(n)+"<h2 dir='auto'"+(qT(q).length>72?" class='lt'":"")+">"+qT(q)+"</h2><p class='lead' style='margin-bottom:18px'>"+(q.c==="Facts"?(LANG==="ar"?"لهذا السؤال جواب صحيح. خمّن أقرب رقم.":"This one has a real answer. Guess the closest number."):tr(q.c==="Doha life"?"No exact answer. Funny Doha logic encouraged.":"No exact answer. Use logic, then commit."))+"</p>"+
   "<div class='field'><input id='in' inputmode='decimal' autocomplete='off' placeholder='"+(LANG==="ar"?"تقريباً…":"Roughly …")+"' aria-label='Your estimate'>"+unitChip(q)+"</div>"+
   "<div class='hint' id='h'>"+emptyHint(q,unitByLabel(q.u,load("rq-units",{})[q.u]))+"</div>"+tools);
   app.classList.add("qb");
   var inp=document.getElementById("in"),go=document.getElementById("go"),h=document.getElementById("h"),un=document.getElementById("un");wireTools(n,inp);typePlaceholder(inp);
   function cur(){return un?unitByLabel(q.u,un.value):unitList(q.u)[0]}
-  function val(){return parseFloat(toWestern(inp.value).replace(/,/g,""))}
+  function val(){return parseNum(toWestern(inp.value).replace(/\s/g,""))}
   function ok(x){return x>0&&x*cur()[1]<1e15}
-  inp.oninput=function(){
-    var v=toWestern(inp.value).replace(/[^0-9.]/g,""),p=v.split(".");
-    p[0]=p[0].slice(0,15).replace(/\B(?=(\d{3})+(?!\d))/g,",");
-    inp.value=faD(p.length>1?p[0]+"."+p.slice(1).join("").slice(0,4):p[0]);
-    var x=val();go.disabled=!ok(x);h.textContent=ok(x)?(words(x)||"\u00a0"):emptyHint(q,cur())};
+  var prevV="",wasAuto=true;
+  // A refusal message stays up for a moment even if the player keeps typing, so it's never just a flash.
+  function say(t){h.textContent=t;h.classList.add("warn");say.until=Date.now()+2600;clearTimeout(say.t);say.t=setTimeout(function(){h.classList.remove("warn");say.until=0;inp.oninput()},2600)}
+  inp.oninput=function(e){
+    var AR=LANG==="ar",it=(e&&e.inputType)||"",t=toWestern(inp.value).replace(/[\s\u00a0\u202f']/g,"");
+    if(/[^0-9.,]/.test(t)){inp.value=prevV;say(AR?"أرقام فقط، بدون إشارة سالب أو حروف.":"Numbers only, please: no minus signs or letters.");return}
+    var dig=t.replace(/[^0-9]/g,"");
+    if(dig.length>15){inp.value=prevV;say(AR?"هذا رقم أكبر من أي شيء نسأل عنه.":"That’s bigger than anything we’d ask about.");return}
+    // Auto mode: every comma is a thousands comma we added, so regroup the digits. Separator mode: the player typed a
+    // decimal point or a comma that isn't followed by 3 digits (1,5 = 1.5); show it as typed and parse it by the rules.
+    var sep=/\./.test(t)||/,\d{0,2}(?!\d)/.test(t);if(sep&&/^delete/.test(it)&&wasAuto&&!/\./.test(t))sep=false;
+    if(sep){var k=t.search(/[.,]/);t=t.slice(0,k).replace(/^0+(?=\d)/,"")+t.slice(k);inp.value=faDig(t)}
+    else inp.value=faDig(dig.replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,","));
+    wasAuto=!sep;prevV=inp.value;
+    var x=val();go.disabled=!ok(x);
+    if(t&&!(x>=0)){h.textContent=AR?"هذا الرقم غير واضح. جرّب مثلاً 1,500 أو 1.5":"That number looks odd. Try something like 1,500 or 1.5";return}
+    if(x*cur()[1]>=1e15){h.textContent=AR?"هذا رقم أكبر من أي شيء نسأل عنه.":"That’s bigger than anything we’d ask about.";return}
+    if(say.until>Date.now())return;h.classList.remove("warn");h.textContent=ok(x)?(words(x)||"\u00a0"):emptyHint(q,cur())};
   if(un)un.onchange=function(){var p=load("rq-units",{});p[q.u]=un.value;save("rq-units",p);inp.oninput();try{inp.focus({preventScroll:true})}catch(e){}};
   function lock(){
     var x=val();if(busy||!ok(x)||st.g.length!==n)return;busy=true;
     var c=cur(),bx=x*c[1];st.un=st.un||[];st.un[n]=c[0];st.g.push(bx);st.s.push(score(bx,q));st.r=true;if(st.g.length===3)st.pd=dayNum();saveState();
     if(!bonus){if(st.g.length===1)ga("game_start");if(st.g.length===3)ga("game_complete",{score:Math.round((st.s[0]+st.s[1]+st.s[2])/3)})}
     if(st.g.length===3&&!bonus){deriveStats();if(stats.last===day&&stats.streak>0&&stats.streak%STREAK_COIN_EVERY===0&&awardCoin(day)){st.cg=1;saveState()}streak();if(window.RQGroups&&window.RQGroups.pushProfile)try{window.RQGroups.pushProfile(day)}catch(e){}}
-pendingSend=sendAnswer(n);if(st.g.length===3&&!bonus)pushDay(day);busy=false;render()}
+pendingSend=sendAnswer(n);if(st.g.length===3&&!bonus)pushDay(day);busy=false;render();window.scrollTo(0,0)}
   go.onclick=lock;inp.onkeydown=function(e){if(e.key==="Enter"&&!e.repeat)lock()};
+  // When the keyboard opens, make sure the answer box and Confirm are both on screen.
+  inp.addEventListener("focus",function(){setTimeout(function(){try{var vv=window.visualViewport,vh=vv?vv.height:innerHeight,r=go.getBoundingClientRect(),t=inp.getBoundingClientRect();
+    if(r.bottom>vh-8){var dy=Math.min(r.bottom-vh+16,t.top-8);if(dy>0)window.scrollBy(0,dy)}}catch(e){}},350)});
   setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},80);
 }
 function gx(s){return 14+s*2.7}
@@ -2415,13 +2507,13 @@ function graph(){
   for(i=0;i<=100;i+=2)p+=(i?"L":"M")+gx(i).toFixed(1)+","+gy(i).toFixed(1);
   for(i=0;i<20;i++){var hh=82*B[i]/YM;bars+="<rect x='"+(gx(i*5)+1.5).toFixed(1)+"' y='"+(114-hh).toFixed(1)+"' width='"+bw.toFixed(1)+"' height='"+Math.max(.5,hh).toFixed(1)+"' rx='2.5'></rect>"}
   var ys="";if(CD.fb)for(i=0;i<20;i++){var fh=82*CD.fb[i]/YM;if(fh>0)ys+="<rect x='"+(gx(i*5)+1.5).toFixed(1)+"' y='"+(114-fh).toFixed(1)+"' width='"+bw.toFixed(1)+"' height='"+Math.max(.5,fh).toFixed(1)+"' rx='2.5'></rect>"}
-  return "<svg viewBox='0 0 300 146' role='img' aria-label='Score distribution with your position'><defs><clipPath id='cp'><rect id='cr' x='0' y='0' width='0' height='146'/></clipPath></defs>"+
-  "<g class='gbar' fill='#ecedf4'>"+bars+"</g><g class='gbar2' fill='#cdd5e3' clip-path='url(#cp)'>"+bars+"</g><g fill='#ffd84d'>"+ys+"</g>"+
+  return "<svg viewBox='0 0 300 146' role='img' aria-label='Score distribution with your position'><defs><clipPath id='rqclip'><rect id='cr' x='0' y='0' width='0' height='146'/></clipPath></defs>"+
+  "<g class='gbar' fill='#ecedf4'>"+bars+"</g><g class='gbar2' fill='#cdd5e3' clip-path='url(#rqclip)'>"+bars+"</g><g fill='#ffd84d'>"+ys+"</g>"+
   "<path class='gcurve' d='"+p+"' fill='none' stroke='#aab2bf' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><line x1='14' y1='114' x2='284' y2='114' stroke='#e9e7ef'/>"+
   "<line id='dl' class='gyline' x1='14' x2='14' y1='114' y2='114' stroke='#2f6bff' stroke-width='2' stroke-dasharray='3 3'/><circle id='dt' class='gydot' cx='14' cy='114' r='8' fill='#2f6bff' stroke='#fff' stroke-width='3'/>"+
   "<text id='yt' class='gyt' x='14' y='14' text-anchor='middle' font-size='11' font-weight='800' fill='#2f6bff'>"+tr("You")+"</text>"+
-  "<g font-size='9' fill='#82747a' text-anchor='middle'><text x='"+gx(0)+"' y='130'>"+faD(0)+"</text><text x='"+gx(25)+"' y='130'>"+faD(25)+"</text><text x='"+gx(50)+"' y='130'>"+faD(50)+"</text><text x='"+gx(75)+"' y='130'>"+faD(75)+"</text><text x='"+gx(100)+"' y='130'>"+faD(100)+"</text></g>"+
-  "<g font-size='8' fill='#a79aa0' text-anchor='middle'><text x='"+gx(50)+"' y='143'>"+(LANG==="ar"?"نسبة الدقة (٪)":"Accuracy score (%)")+"</text></g></svg>";
+  "<g class='gax' font-size='9' fill='#82747a' text-anchor='middle'><text x='"+gx(0)+"' y='130'>"+faD(0)+"</text><text x='"+gx(25)+"' y='130'>"+faD(25)+"</text><text x='"+gx(50)+"' y='130'>"+faD(50)+"</text><text x='"+gx(75)+"' y='130'>"+faD(75)+"</text><text x='"+gx(100)+"' y='130'>"+faD(100)+"</text></g>"+
+  "<g class='gcap' font-size='8' fill='#a79aa0' text-anchor='middle'><text x='"+gx(50)+"' y='143'>"+(LANG==="ar"?"نسبة الدقة (٪)":"Accuracy score (%)")+"</text></g></svg>";
 }
 function rangeBar(q,g,f){
   f=f||1;
@@ -2444,13 +2536,13 @@ function reveal(i){
   var q=Q[ids[i]],g=st.g[i],s=st.s[i],pc=0,last=st.g.length>=3,U=unitOf(q,i),f=U[1],ul=qUL(q,U[0]);
   mount("<div class='qhead'>"+seg(i)+"<span class='catico'>"+(ICONS[q.c]||ICONS["Everyday Qatar"])+"</span></div><h2 class='sm' dir='auto'>"+qT(q)+"</h2>"+
   "<div class='cmp'><div class='me'><small>"+tr("Your guess")+"</small><b>"+short(g/f)+"</b><em>"+ul+"</em></div><div class='them'><small>"+(q.c==="Facts"?(LANG==="ar"?"الجواب":"Answer"):tr("Our estimate"))+"</small><b>"+short(q.m/f)+"</b><em>"+ul+"</em></div></div>"+
-  (q.asof?"<p class='note' style='text-align:center;margin:-4px 0 8px'>"+(LANG==="ar"?"حتى ":"As of ")+q.asof+"</p>":"")+
+  (q.asof?"<p class='note asof' style='text-align:center;margin:-4px 0 8px'>"+(LANG==="ar"?"حتى ":"As of ")+q.asof+"</p>":"")+
   "<div class='revrow dg'><div class='revhit'><div class='rscore'><span id='sn'>"+faD(0)+"</span><i>"+PCT()+"</i></div><div class='rverd'>"+verdict(g,q)+"</div></div>"+
   "<div class='revg'>"+qSlot()+"</div></div>"+
   "<div class='revbtns'><button class='ghost' id='lg'>"+ICON_CHART+tr("See the maths")+"</button><button class='main' id='nx'>"+(last?tr("See results"):tr("Next"))+"</button></div>");
   app.classList.add("qb");
   document.getElementById("lg").onclick=function(){openLogic(i)};
-  document.getElementById("nx").onclick=function(){if(busy)return;busy=true;st.r=false;saveState();busy=false;render()};
+  document.getElementById("nx").onclick=function(){if(busy)return;busy=true;st.r=false;saveState();busy=false;render();window.scrollTo(0,0)};
   revT0=performance.now();animate(s,pc);chartLater("q",ids[i],s,viewTok);
 }
 var TIERS=[[0,"Fresh Off the Plane","Welcome to Qatar. It’s hot."],[15,"Karak Rookie","Warming up. Needs more sugar."],[35,"Corniche Regular","Solid. Bring karak next time."],[55,"Souq Veteran","You could haggle with a spreadsheet."],[72,"Majlis Elder","Everyone waits for your estimate."],[88,"Desert Oracle","You don’t guess. You just know."]];
@@ -2508,20 +2600,22 @@ function giftShow(){
    this file) are retired and say so. */
 function devGiftShow(){
   var gf=window.__rqGift;if(!gf)return;window.__rqGift=null;var A=LANG==="ar";
-  var bad=function(t,b){popup({title:t,body:b,btn:A?"حسناً":"OK"})};
+  var keep=function(on){try{if(on&&gf.id)sessionStorage.setItem("rq-gift2",gf.id);else sessionStorage.removeItem("rq-gift2")}catch(e){}};
+  var bad=function(t,b){keep(false);popup({title:t,body:b,btn:A?"حسناً":"OK"})};
+  var offline=function(){keep(true);popup({title:A?"تعذّر الاتصال":"Couldn’t connect",body:A?"هديتك محفوظة. تحقّق من اتصالك وجرّب مرة أخرى.":"Your gift is safe. Check your connection and try again.",btn:A?"إعادة المحاولة":"Try again",done:function(){window.__rqGift=gf;devGiftShow()}})};
   if(gf.old){bad(A?"انتهت صلاحية رابط الهدية":"This gift link has expired",A?"اطلب رابطاً جديداً ممن أرسله لك.":"Ask whoever sent it for a new one.");return}
   if(ledger().g["gift:"+gf.id]!=null){bad(A?"استُخدمت هذه الهدية":"Gift already claimed",A?"استلمت هذه الهدية من قبل.":"You’ve already claimed this gift.");return}
-  var t=0;(function w(){var R=window.RQGroups;if(R&&R.enabled&&R.giftGet){go(R);return}if((R&&!R.enabled)||t++>60)return;setTimeout(w,250)})();
+  var t=0;(function w(){var R=window.RQGroups;if(R&&R.enabled&&R.giftGet){go(R);return}if(R&&!R.enabled&&t>8){keep(false);return}if(t++>48){offline();return}setTimeout(w,250)})();
   function go(R){R.giftGet(gf.id).then(function(g){
     if(!g||!(g.n>=1)){bad(A?"رابط الهدية غير صالح":"This gift link doesn’t work",A?"اطلب رابطاً جديداً ممن أرسله لك.":"Ask whoever sent it for a new one.");return}
     if(g.claimedBy&&!g.mine){bad(A?"استُخدمت هذه الهدية":"Gift already claimed",A?"هذا الرابط استُخدم على جهاز آخر.":"This link has already been used.");return}
     popup({title:A?"هدية لك":"A gift for you",body:A?"وصلتك "+faD(g.n)+(g.n===1?" عملة":" عملات")+" من عملات السلسلة. كل عملة تفتح جولة إضافية بثلاثة أسئلة جديدة.":"You got "+g.n+" streak coin"+(g.n===1?"":"s")+". Each one unlocks a bonus round of three fresh questions.",btn:A?"استلم":"Claim",
-      done:function(){R.giftClaim(gf.id).then(function(ok){if(ok){grantCoins("gift:"+gf.id,g.n);streak();if(!intro&&st.g.length>=3&&!st.r)render()}else bad(A?"تعذّر استلام الهدية":"Couldn’t claim the gift",A?"جرّب مرة أخرى لاحقاً.":"Please try again in a moment.")})}})
-  },function(){})}}
+      done:function(){R.giftClaim(gf.id).then(function(ok){if(ok){keep(false);grantCoins("gift:"+gf.id,g.n);streak();if(!intro&&st.g.length>=3&&!st.r)render()}else bad(A?"تعذّر استلام الهدية":"Couldn’t claim the gift",A?"ربما استُخدم الرابط للتو. اطلب رابطاً جديداً ممن أرسله لك.":"The link may have just been used. Ask whoever sent it for a new one.")},offline)}})
+  },offline)}}
 function explainCoins(){
   var A=LANG==="ar",left=STREAK_COIN_EVERY-(stats.streak%STREAK_COIN_EVERY);
   popup({title:A?"كيف تعمل عملات السلسلة":"How streak coins work",
-    body:A?"العب "+faD(STREAK_COIN_EVERY)+" أيام متتالية لتحصل على عملة. اصرف العملة بعد أن تنهي لعبة اليوم لتلعب جولة إضافية بثلاثة أسئلة من يوم فاتك. ليس لديك عملات الآن، وتبقّى "+faD(left)+" "+(left===1?"يوم":"أيام")+" للحصول على التالية.":"Play "+STREAK_COIN_EVERY+" days in a row and you earn a coin. Spend a coin right after you finish today’s game to play another round, with three questions from a drop you missed. You have no coins right now, and you’re "+left+" day"+(left===1?"":"s")+" away from your next one.",
+    body:A?"العب "+faD(STREAK_COIN_EVERY)+" أيام متتالية لتحصل على عملة. اصرف العملة بعد أن تنهي لعبة اليوم لتلعب جولة إضافية بثلاثة أسئلة من يوم فاتك. ليس لديك عملات الآن، وتبقّى "+nDays(left)+" للحصول على التالية.":"Play "+STREAK_COIN_EVERY+" days in a row and you earn a coin. Spend a coin right after you finish today’s game to play another round, with three questions from a drop you missed. You have no coins right now, and you’re "+left+" day"+(left===1?"":"s")+" away from your next one.",
     btn:A?"فهمت":"Got it"})}
 function earnedShow(){
   var off="";try{off=localStorage.getItem("rq-nocp")||""}catch(e){}
@@ -2534,7 +2628,7 @@ function done(){
   var tot=st.s.reduce(function(a,b){return a+b},0),avg=Math.round(tot/3),pc=0,qrows="",w7,i,q;
   for(i=0;i<3;i++){q=Q[ids[i]];qrows+="<div class='qr'>"+catIcon(q.c)+"<div class='qt'><b dir='auto'>"+qT(q)+"</b>"+(chInfo()?"<span>"+esc(chInfo().n)+(LANG==="ar"?" سجّل ":" scored ")+faD(chInfo().s[i])+PCT()+"</span>":"")+"</div><div><span class='qs'>"+faD(st.s[i])+PCT()+"</span><span class='qv'>"+verdict(st.g[i],q)+"</span></div></div>"}
   mount("<div class='res card qb'><span class='hcat'>"+ICON_TARGET+"</span>"+(bonus&&st.bd?"<div class='bdate'>"+(LANG==="ar"?"جولة "+dlabel(st.bd):dlabel(st.bd)+" drop")+"</div>":"")+
-  "<div class='rtop'><div class='rsc'><small>"+(bonus?(LANG==="ar"?"نتيجة الجولة الإضافية":"Bonus game score"):(LANG==="ar"?"نتيجتك":"Your score"))+"</small><div class='hs'><span id='sn'>"+faD(0)+"</span><i>"+PCT()+"</i></div><div class='pillrow'><span class='hpill' id='pill' style='display:none'>"+(LANG==="ar"?"أفضل "+faD(100-pc)+"٪":"Top "+(100-pc)+"%")+"</span>"+(stats.streak&&!bonus?"<span class='stk'>"+ICON_FLAME+faD(stats.streak)+(LANG==="ar"?" يوم متتالي":" day streak")+"</span>":"")+(coinsGet().n?"<span class='stk'>"+ICON_COIN+faD(coinsGet().n)+(LANG==="ar"?" عملة":(coinsGet().n===1?" coin":" coins"))+"</span>":"")+"</div></div>"+
+  "<div class='rtop'><div class='rsc'><small>"+(bonus?(LANG==="ar"?"نتيجة الجولة الإضافية":"Bonus game score"):(LANG==="ar"?"نتيجتك":"Your score"))+"</small><div class='hs'><span id='sn'>"+faD(0)+"</span><i>"+PCT()+"</i></div><div class='pillrow'><span class='hpill' id='pill' style='display:none'>"+(LANG==="ar"?"أفضل "+faD(100-pc)+"٪":"Top "+(100-pc)+"%")+"</span>"+(stats.streak&&!bonus?"<span class='stk'>"+ICON_FLAME+(LANG==="ar"?"سلسلة "+nDays(stats.streak,true):faD(stats.streak)+" day streak")+"</span>":"")+(coinsGet().n?"<span class='stk'>"+ICON_COIN+faD(coinsGet().n)+(LANG==="ar"?" عملة":(coinsGet().n===1?" coin":" coins"))+"</span>":"")+"</div></div>"+
   "<div class='revg'>"+chartSlot("day")+"</div></div>"+
   h2h(avg)+
   "<div class='qres'>"+qrows+"</div><div class='shrow'><button class='main shareb' id='dsh'>"+tr("Dashboard")+"</button><button class='main shareb' id='sh'>"+tr("Share result")+"</button></div></div>"+
@@ -2568,14 +2662,20 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)retur
   init();streak();render()});
 applyLang();gaInit();init();streak();render();
 (function(){var iv=window.__rqG;try{iv=iv||sessionStorage.getItem("rq-inv")}catch(e){}if(iv&&/^[0-9a-z]{7}$/.test(iv))window.RQ_inviteFlow(iv)})();
-setTimeout(function(){devGiftShow();if(!document.getElementById("sheet").classList.contains("open"))giftShow()},900);
+setTimeout(function(){if(oldCh&&!bonus&&st.g.length>=3)toast(oldChText());devGiftShow();if(!document.getElementById("sheet").classList.contains("open"))giftShow()},900);
 if(API&&acct().t)pullSync().then(function(c){if(c){streak();selectDay(day);if(!busy)render()}},function(){});
 /* Auto-update: if a newer build is published, reload once (heals stale browser cache). */
 (function(){var B=window.RQ_BUILD;if(!B)return;var KEY="rq-build-seen",last=0;
   function check(){var now=Date.now();if(now-last<60000)return;last=now;
     fetch(location.pathname+"?_v="+now,{cache:"no-store",headers:{Range:"bytes=0-3000"}})
       .then(function(r){return r.text()}).then(function(h){var m=/RQ_BUILD="([^"]+)"/.exec(h);if(!m)return;
-        if(m[1]!==B){if(sessionStorage.getItem(KEY)===m[1])return;try{sessionStorage.setItem(KEY,m[1])}catch(e){}location.reload()}})
+        if(m[1]!==B){if(sessionStorage.getItem(KEY)===m[1])return;
+          // Never reload under the player's thumb: wait while a pop-up is open or an answer is half typed, and reload
+          // on the next screen change instead (render() checks window.RQ_reloadDue).
+          var go=function(){try{sessionStorage.setItem(KEY,m[1])}catch(e){}location.reload()};
+          var sh=document.getElementById("sheet"),inp=document.getElementById("in");
+          if((sh&&sh.classList.contains("open"))||document.getElementById("pop")||(inp&&inp.value)){window.RQ_reloadDue=go;return}
+          go()}})
       .catch(function(){})}
   setTimeout(check,4000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
@@ -2641,8 +2741,15 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
     const app=A.initializeApp(firebaseConfig),auth=AU.getAuth(app),db=FS.getFirestore(app);
     const {onAuthStateChanged,signInAnonymously,GoogleAuthProvider,linkWithPopup,signInWithPopup,signInWithCredential,updateCurrentUser}=AU;
     const {doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,query,where,limit,arrayUnion,arrayRemove,serverTimestamp}=FS;
-    let resolveReady;const ready=new Promise(r=>resolveReady=r);
-    onAuthStateChanged(auth,u=>{if(!u){signInAnonymously(auth).catch(()=>{});}else{resolveReady(u);}});
+    // Sign-in readiness. If anonymous sign-in fails (blocked network, ad-blocker, in-app browser) the promise settles with an
+    // error instead of hanging, and the next call tries again. R() adds a 10s limit so no screen waits forever.
+    let readyP,readyRes,readyRej,readyBad=false,readyFired=false;const readyHooks=[];
+    const mkReady=()=>{readyP=new Promise((a,b)=>{readyRes=a;readyRej=b;});readyP.catch(()=>{});};mkReady();
+    const tryAnon=()=>signInAnonymously(auth).catch(e=>{readyBad=true;readyRej(e);});
+    onAuthStateChanged(auth,u=>{if(!u){tryAnon();}else{readyBad=false;readyRes(u);if(!readyFired){readyFired=true;readyHooks.forEach(f=>{try{f(u);}catch(e){}});}}});
+    const rqTimeout=(p,ms)=>Promise.race([p,new Promise((_,b)=>setTimeout(()=>b(Object.assign(new Error("timeout"),{code:"rq-timeout"})),ms||10000))]);
+    function R(){if(readyBad&&!auth.currentUser){readyBad=false;mkReady();tryAnon();}return rqTimeout(readyP);}
+    const ready={then(f,r){return R().then(f,r);}};
     const uid=()=>auth.currentUser&&auth.currentUser.uid;
     const isG=()=>{const u=auth.currentUser;return !!(u&&!u.isAnonymous);};
     let LG=null;const BC={};const dropGroupCache=id=>{LG=null;if(id)delete BC[id];else for(const k in BC)delete BC[k];};
@@ -2666,7 +2773,7 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
     // ---- Player names: claim handles/{namelower}_{tag}. The rules only allow creating a free one, for yourself.
     const hKey=(n,t)=>gClean(n).toLowerCase()+"_"+t;
     function hLocal(){try{const h=JSON.parse(localStorage.getItem("rq-handle")||"null");return h&&h.name&&h.tag?h:null;}catch(e){return null;}}
-    async function claimHandle(name,auto){await ready;name=gClean(name);if(name.length<2)throw new Error("Use at least 2 letters.");
+    async function claimHandle(name,auto){await R();name=gClean(name);if(name.length<2)throw new Error("Use at least 2 letters.");if(!auto&&window.nameProblem){const np=window.nameProblem(name);if(np)throw new Error(np);}
       const u=uid(),old=hLocal();if(old&&!old.auto&&!auto&&old.name===name)return old;
       for(let i=0;i<12;i++){const t=String(i<8?1000+Math.floor(Math.random()*9000):10000+Math.floor(Math.random()*90000)),key=hKey(name,t);
         try{await setDoc(doc(db,"handles",key),{uid:u,name,nameLower:name.toLowerCase(),tag:t,at:serverTimestamp()});}catch(e){continue;}
@@ -2677,7 +2784,7 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
       throw new Error("Couldn’t save. Try again.");}
     // Once a day: is our name still ours (an admin can reset a bad one)? If not, fall back to "Player #1234".
     async function checkHandle(force){const h=hLocal();if(!h)return;try{if(Date.now()-(+localStorage.getItem("rq-hchk")||0)<(force?600000:86400000))return;}catch(e){}
-      try{await ready;const sn=await getDoc(doc(db,"handles",h.key));try{localStorage.setItem("rq-hchk",String(Date.now()));}catch(e){}
+      try{await R();const sn=await getDoc(doc(db,"handles",h.key));try{localStorage.setItem("rq-hchk",String(Date.now()));}catch(e){}
         if(sn.exists()&&sn.data().uid===uid())return;
         // Not ours any more. An admin may have given us a new name or tag: look for one before falling back.
         let nh=null;try{const qs=await getDocs(query(collection(db,"handles"),where("uid","==",uid()),limit(1)));qs.forEach(x=>{const v=x.data();nh={name:v.name,tag:v.tag,key:x.id,auto:false};});}catch(e){}
@@ -2713,15 +2820,15 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
         if((s.data().memberUids||[]).indexOf(u)<0){await updateDoc(doc(db,"groups",id),{memberUids:arrayUnion(u)});
           await setDoc(doc(db,"groups",id,"members",u),{name:gName()||"Player",joinedAt:serverTimestamp()});}}catch(e){if(e&&/permission/i.test(e.code||e.message||""))gForget(id);else ok=false;}}}
       if(ok){try{localStorage.setItem(UKEY,u);}catch(e){}}}
-    async function myGroupDocs(){await ready;const qs=await getDocs(query(collection(db,"groups"),where("memberUids","array-contains",uid())));return qs.docs;}
+    async function myGroupDocs(){await R();const qs=await getDocs(query(collection(db,"groups"),where("memberUids","array-contains",uid())));return qs.docs;}
     const APIg={
       enabled:true, ready,
       user(){const u=auth.currentUser;return u?{uid:u.uid,anon:u.isAnonymous,email:u.email||"",name:u.displayName||gName()}:null;},
       pushProfile,
       claimHandle(name){return claimHandle(name,false);},
       checkHandle(){return checkHandle(true);},
-      async ensureHandle(){if(hLocal())return hLocal();const n=gName();return claimHandle(n&&n.length>=2?n:"Player",!(n&&n.length>=2));},
-      async signIn(){await ready;const prov=new GoogleAuthProvider();try{prov.setCustomParameters({prompt:"select_account"});}catch(e){}
+      async ensureHandle(){if(hLocal())return hLocal();const n=gName(),ok=!!n&&n.length>=2&&!(window.nameProblem&&window.nameProblem(n));return claimHandle(ok?n:"Player",!ok);},
+      async signIn(){await R();const prov=new GoogleAuthProvider();try{prov.setCustomParameters({prompt:"select_account"});}catch(e){}
         const a=auth.currentUser;let from=null;
         try{await linkWithPopup(a,prov);}   // same user id: nothing moves, the device history uploads once
         catch(e){if(!(e&&e.code==="auth/credential-already-in-use"))throw e;
@@ -2742,26 +2849,26 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
       async linkGoogle(){return APIg.signIn();},
       async isAdmin(){if(!isG())return false;try{return (await getDoc(doc(db,"admins",uid()))).exists();}catch(e){return false;}},
       async signOut(){await AU.signOut(auth);window.__rqAdmin=undefined;try{localStorage.removeItem(GKEY);localStorage.removeItem(UKEY);localStorage.removeItem("rq-pchk");}catch(e){}dropGroupCache();return true;},
-      async giftGet(id){await ready;const sn=await getDoc(doc(db,"gifts",id));if(!sn.exists())return null;const d=sn.data();return {n:d.n|0,claimedBy:d.claimedBy||null,mine:!!d.claimedBy&&d.claimedBy===uid()};},
-      async giftClaim(id){await ready;try{await updateDoc(doc(db,"gifts",id),{claimedBy:uid(),claimedAt:serverTimestamp()});return true;}
-        catch(e){try{const sn=await getDoc(doc(db,"gifts",id));return sn.exists()&&sn.data().claimedBy===uid();}catch(x){return false;}}},
-      async removeMember(id,who){await ready;const ref=doc(db,"groups",id),gs=await getDoc(ref);if(!gs.exists())throw new Error("Group not found");const d=gs.data();
+      async giftGet(id){await R();const sn=await getDoc(doc(db,"gifts",id));if(!sn.exists())return null;const d=sn.data();return {n:d.n|0,claimedBy:d.claimedBy||null,mine:!!d.claimedBy&&d.claimedBy===uid()};},
+      async giftClaim(id){await R();try{await updateDoc(doc(db,"gifts",id),{claimedBy:uid(),claimedAt:serverTimestamp()});return true;}
+        catch(e){try{const sn=await getDoc(doc(db,"gifts",id));return sn.exists()&&sn.data().claimedBy===uid();}catch(x){throw x;}}},
+      async removeMember(id,who){await R();const ref=doc(db,"groups",id),gs=await getDoc(ref);if(!gs.exists())throw new Error("Group not found");const d=gs.data();
         if(d.ownerUid!==uid())throw new Error("Only the group’s creator can remove members");if(who===d.ownerUid)throw new Error("The creator can’t be removed");
         const rm=(d.removed||[]).slice();if(rm.indexOf(who)<0)rm.push(who);
         await updateDoc(ref,{memberUids:(d.memberUids||[]).filter(x=>x!==who),removed:rm});dropGroupCache(id);return true;},
-      async createGroup(name){await ready;name=gClean(name);if(!name)throw new Error("Give the group a name");const id=gGenId(),u=uid();
+      async createGroup(name){await R();name=gClean(name);if(!name)throw new Error("Give the group a name");const id=gGenId(),u=uid();
         await setDoc(doc(db,"groups",id),{name,ownerUid:u,memberUids:[u],createdAt:serverTimestamp()});
         await setDoc(doc(db,"groups",id,"members",u),{name:gName()||"Player",joinedAt:serverTimestamp()});
         gRemember(id);dropGroupCache();try{window.ga&&window.ga("group_create");}catch(e){}await writeToday(id);const h0=hLocal();if((!h0||h0.auto)&&gName().length>=2)claimHandle(gName(),false).catch(()=>{});try{localStorage.removeItem("rq-gok-"+gToday());}catch(e){}
         return {id,name};},
-      async groupMeta(id){await ready;if(!GID_RE.test(id))throw new Error("That code doesn’t look right");const s=await getDoc(doc(db,"groups",id));if(!s.exists())throw new Error("No group with that code");const d=s.data();return {id,name:d.name,isMember:(d.memberUids||[]).indexOf(uid())>=0,removed:(d.removed||[]).indexOf(uid())>=0,members:(d.memberUids||[]).length};},
-      async joinGroup(id,name,known){await ready;const meta=known&&known.id===id?known:await this.groupMeta(id),u=uid();
+      async groupMeta(id){await R();if(!GID_RE.test(id))throw new Error("That code doesn’t look right");const s=await getDoc(doc(db,"groups",id));if(!s.exists())throw new Error("No group with that code");const d=s.data();return {id,name:d.name,isMember:(d.memberUids||[]).indexOf(uid())>=0,removed:(d.removed||[]).indexOf(uid())>=0,members:(d.memberUids||[]).length};},
+      async joinGroup(id,name,known){await R();const meta=known&&known.id===id?known:await this.groupMeta(id),u=uid();
         if(meta.removed)throw new Error("The group’s creator removed you from this group");dropGroupCache(id);
         if(!meta.isMember)await updateDoc(doc(db,"groups",id),{memberUids:arrayUnion(u)});
         await setDoc(doc(db,"groups",id,"members",u),{name:gClean(name)||gName()||"Player",joinedAt:serverTimestamp()});
         gRemember(id);try{if(!meta.isMember&&window.ga)window.ga("group_join");}catch(e){}await writeToday(id,name);const h1=hLocal();if((!h1||h1.auto)&&gName().length>=2)claimHandle(gName(),false).catch(()=>{});try{localStorage.removeItem("rq-gok-"+gToday());}catch(e){}
         return {id,name:meta.name};},
-      async leaveGroup(id){await ready;dropGroupCache(id);const u=uid();await updateDoc(doc(db,"groups",id),{memberUids:arrayRemove(u)});gForget(id);try{await deleteDoc(doc(db,"groups",id,"members",u));}catch(e){}return true;},
+      async leaveGroup(id){await R();dropGroupCache(id);const u=uid();await updateDoc(doc(db,"groups",id),{memberUids:arrayRemove(u)});gForget(id);try{await deleteDoc(doc(db,"groups",id,"members",u));}catch(e){}return true;},
       listGroups(){if(LG&&Date.now()-LG.t<60000)return LG.p;const p=APIg._listGroups();LG={t:Date.now(),p};p.catch(()=>{LG=null;});return p;},
       async _listGroups(){const docs=await myGroupDocs(),wk=gWeek(gToday()),me=uid(),out=[];
         for(const g of docs){let my=0,rank=0;gRemember(g.id);
@@ -2769,7 +2876,7 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
           out.push({id:g.id,name:g.data().name,members:(g.data().memberUids||[]).length,myTotal:Math.round(my),myRank:rank});}
         return out;},
       board(id,fresh){const c=BC[id];if(!fresh&&c&&Date.now()-c.t<60000)return c.p;const p=APIg._board(id);BC[id]={t:Date.now(),p};p.catch(()=>{delete BC[id];});return p;},
-      async _board(id){await ready;const wk=gWeek(gToday()),me=uid();
+      async _board(id){await R();const wk=gWeek(gToday()),me=uid();
         const [g,ms,ss]=await Promise.all([
           getDoc(doc(db,"groups",id)),
           getDocs(collection(db,"groups",id,"members")).catch(()=>null),
@@ -2784,8 +2891,11 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
       // Writes one finished day (today or yesterday) to every group I'm in. Returns true only if every write landed.
       // If anything fails it is remembered (rq-gdirty) and retried: a few times right away, on reconnect, and whenever the app is reopened.
       async submitDay(day,avg,quiet){const t=gToday();if(day!==t&&day!==t-1)return false;
-        try{await ready;avg=Math.max(1,Math.min(100,Math.round(avg)));const docs=await myGroupDocs(),me=uid(),nm=gName()||"Player";
-          const res=await Promise.all(docs.map(g=>setDoc(doc(db,"groups",g.id,"scores",day+"__"+me),{uid:me,name:nm,day,avg},{merge:true}).then(()=>true,()=>false)));
+        try{await R();avg=Math.max(1,Math.min(100,Math.round(avg)));const docs=await myGroupDocs(),me=uid(),nm=gName()||"Player";
+          // A refused write can mean the doc already holds this player's score for the day, e.g. a handover copy with a
+          // `from` field that only the create rule allows. Then it's already on the board: count it as done, no retries.
+          const res=await Promise.all(docs.map(g=>{const ref=doc(db,"groups",g.id,"scores",day+"__"+me);
+            return setDoc(ref,{uid:me,name:nm,day,avg},{merge:true}).then(()=>true,()=>getDoc(ref).then(x=>x.exists()&&x.data().uid===me,()=>false));}));
           if(res.every(Boolean)){try{localStorage.removeItem("rq-gdirty");localStorage.setItem("rq-gok-"+day,"1");}catch(e){}dropGroupCache();return true;}
         }catch(e){}
         try{localStorage.setItem("rq-gdirty","1");}catch(e){}
@@ -2801,7 +2911,7 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
           a[qi]={s:Math.round(s),r:Math.round(r*1000)/1000};try{localStorage.setItem(k,JSON.stringify(a));}catch(e){}
           return Object.keys(a).length>=3?APIg.submitGame(day):true;}
         const fk="rq-as-"+day+"-"+qi;try{if(localStorage.getItem(fk))return true;}catch(e){}
-        try{await ready;const me=uid();s=Math.max(1,Math.min(100,Math.round(s)));r=Math.max(-6,Math.min(6,Math.round(r*1000)/1000));
+        try{await R();const me=uid();s=Math.max(1,Math.min(100,Math.round(s)));r=Math.max(-6,Math.min(6,Math.round(r*1000)/1000));
           await setDoc(doc(db,"answers",day+"__"+qi+"__"+me),{uid:me,day,qi,s,r});try{localStorage.setItem(fk,"1");}catch(e){}delete QC[day+"_"+qi];return true;}catch(e){return false;}},
       // One atomic multi-path write per finished game. The rules accept it only once per player per day
       // (the history entry p/{uid}/h/{day} is write-once) and only as +1 increments on the player's own bins.
@@ -2809,7 +2919,7 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
       async _submitGame(day){if(!RTDB_URL)return false;const fk="rq-sg-"+day;try{if(localStorage.getItem(fk))return true;}catch(e){}
         let a={};try{a=JSON.parse(localStorage.getItem("rq-sa-"+day)||"{}")||{};}catch(e){a={};}
         const qis=Object.keys(a).filter(k=>/^\d{1,4}$/.test(k)).slice(0,3);if(qis.length<3)return false;
-        try{await ready;const u=auth.currentUser;if(!u)throw new Error("no user");const tok=await u.getIdToken();
+        try{await R();const u=auth.currentUser;if(!u)throw new Error("no user");const tok=await u.getIdToken();
           const avg=Math.max(1,Math.min(100,Math.round(qis.reduce((t,q)=>t+a[q].s,0)/3))),sb="b"+Math.min(19,Math.floor(avg/5)),inc={".sv":{"increment":1}},base="s/"+day,H={a:avg,sb,q:{}},P={};
           qis.forEach(q=>{const r=Math.max(-3,Math.min(2.999,+a[q].r||0)),b="b"+Math.min(239,Math.max(0,Math.floor((r+3)/0.025))),x=r>0.05?"o":r<-0.05?"u":"e";
             H.q[q]={b,s:Math.max(1,Math.min(100,a[q].s|0)),x};P[base+"/q/"+q+"/"+b]=inc;P[base+"/q/"+q+"/n"]=inc;P[base+"/q/"+q+"/"+x]=inc;});
@@ -2823,23 +2933,25 @@ if(!firebaseConfig||!firebaseConfig.apiKey){
         try{localStorage.setItem("rq-sgp",String(day));}catch(e){}return false;},
       async qStats(day,qi){
         if(RTDB_URL){const d=await sDoc(day);return fromQ(d&&d.q&&d.q[qi]);}
-        await ready;const ds=await qDocs(day,qi);
+        await R();const ds=await qDocs(day,qi);
         const bins=new Array(20).fill(0),rs=[];let n=0,over=0,under=0;ds.forEach(d=>{if(!(d.s>=1&&d.s<=100))return;bins[Math.min(19,Math.floor(d.s/5))]++;n++;if(typeof d.r==='number')rs.push(Math.round(d.r*100)/100);if(d.r>0.05)over++;else if(d.r<-0.05)under++;});
         return {n,dist:bins,over,under,rs};},
       async dayStats(day,ids){
         if(RTDB_URL){const d=await sDoc(day)||{},dd=d.d||{},bins=new Array(20).fill(0);for(let i=0;i<20;i++)bins[i]=dd["b"+i]||0;return {n:d.n||0,dist:bins,sum:d.sum||0};}
-        await ready;const all=await Promise.all(ids.map(qi=>qDocs(day,qi)));
+        await R();const all=await Promise.all(ids.map(qi=>qDocs(day,qi)));
         const per={};all.forEach(ds=>ds.forEach(d=>{if(ids.indexOf(d.qi)<0||!(d.s>=1&&d.s<=100))return;(per[d.uid]=per[d.uid]||{})[d.qi]=d.s;}));
         const bins=new Array(20).fill(0);let n=0,sum=0;for(const u in per){const v=Object.keys(per[u]).map(k=>per[u][k]);if(v.length<3)continue;const a=Math.round(v.reduce((p,c)=>p+c,0)/v.length);bins[Math.min(19,Math.floor(a/5))]++;n++;sum+=a;}
         return {n,dist:bins,sum};},
     };
+    // Calls that a screen waits on get a time limit, so a stuck connection ends in a message with Retry instead of "Loading…" forever.
+    ["giftGet","giftClaim","removeMember","createGroup","groupMeta","joinGroup","leaveGroup","listGroups","board","claimHandle","ensureHandle","isAdmin","checkHandle"].forEach(k=>{const f=APIg[k];if(typeof f==="function")APIg[k]=function(){return rqTimeout(Promise.resolve().then(()=>f.apply(APIg,arguments)),15000);};});
     window.RQGroups=APIg;
     const gDelays=[4000,15000,60000];
     function gRetry(n){if(n>=gDelays.length)return;setTimeout(async()=>{const a=gTodayAvg();if(!a)return;const ok=await APIg.submitDay(gToday(),a,true);if(!ok)gRetry(n+1);},gDelays[n]);}
     function gFlush(){try{const pd=+localStorage.getItem("rq-sgp");if(pd&&pd>=gToday()-1)APIg.submitGame(pd);}catch(e){}let dirty="";try{dirty=localStorage.getItem("rq-gdirty")||"";}catch(e){}if(!dirty)return;const a=gTodayAvg();if(a)APIg.submitDay(gToday(),a,true);}
     window.addEventListener("online",gFlush);
     document.addEventListener("visibilitychange",()=>{if(!document.hidden)gFlush();});
-    ready.then(async()=>{try{await restore();}catch(e){}
+    (f=>{if(readyFired)f();else readyHooks.push(f);})(async()=>{try{await restore();}catch(e){}
       if(window.RQ_onGroupsReady)window.RQ_onGroupsReady();
       try{(window.RQ_answers?window.RQ_answers():[]).forEach(function(a){APIg.submitAnswer(a.day,a.qi,a.s,a.r);});}catch(e){}
       const gok=d=>{try{return !!localStorage.getItem("rq-gok-"+d);}catch(e){return false;}};
