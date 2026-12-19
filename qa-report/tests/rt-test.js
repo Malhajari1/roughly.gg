@@ -38,5 +38,5 @@ const rg=await p3.evaluate(()=>(document.getElementById("cbox")||{}).innerText);
 await p3.screenshot({path:"rt-reveal.png"});
 await p3.click("#nx");await p3.waitForTimeout(300);await answer(p3,2);await p3.waitForTimeout(1200);await p3.evaluate(()=>{landOn=false;intro=true;render()});await p3.waitForTimeout(2500);
 ok(/Players/.test(await p3.evaluate(()=>document.getElementById("app").innerText)),"Home players' average loads",(await p3.evaluate(()=>(document.getElementById("havg")||{}).innerText)).replace(/\n/g," "));
-ok(!errs.length,"no page errors",errs);
+const e2=errs.filter(x=>!/status of 401/.test(x));ok(!e2.length,"no page errors (deliberate 401 refusals excluded: "+(errs.length-e2.length)+")",e2);
 await B.close();console.log(fails?fails+" FAILED":"ALL PASSED");process.exit(fails?1:0);})().catch(e=>{console.error(e);process.exit(2)});

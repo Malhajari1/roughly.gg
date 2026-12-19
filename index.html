@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Roughly Qatar – Daily Estimation Game</title>
-<script>window.RQ_BUILD="2026-12-03.1";</script>
+<script>window.RQ_BUILD="2026-12-19.1";</script>
 <meta name="description" content="A fresh set of three how-many questions about Qatar every day. No exact answers — just reason your way close. What would you have guessed?">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Roughly">
@@ -79,6 +79,21 @@ button.main svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4;st
 .cmp div+div small{color:rgba(255,255,255,.7)}
 .cmp b{display:block;font-size:1.3rem;font-weight:800;line-height:1.2;letter-spacing:-.4px;word-break:break-word}
 .cmp em{display:block;font-style:normal;font-size:.78rem;opacity:.7;margin-top:2px}
+.odo{display:inline-flex;unicode-bidi:isolate;vertical-align:top}
+.odc{display:inline-block;height:1.2em;overflow:hidden}
+.odr{display:flex;flex-direction:column;transform:translateY(0)}
+.odr i{display:block;height:1.2em;line-height:1.2em;font-style:normal;text-align:center}
+.odr.go{transform:translateY(calc(var(--d) * -1.2em));transition:transform .62s cubic-bezier(.2,.75,.25,1.08);transition-delay:calc(.3s + var(--k) * .06s)}
+.odp{display:inline-block;line-height:1.2em}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sk{display:block;height:.95em;border-radius:8px;background:linear-gradient(90deg,#eceaf2 25%,#f6f5fa 50%,#eceaf2 75%);background-size:300% 100%;animation:skw 1.3s linear infinite}
+.sk.lt{background:linear-gradient(90deg,rgba(255,255,255,.22) 25%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.22) 75%);background-size:300% 100%}
+.skr{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--tint);margin-bottom:8px}
+.skr>div{flex:1}.sk.sq{width:34px;height:34px;border-radius:10px;flex:none}
+@keyframes skw{from{background-position:100% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.confetti i{position:absolute;width:10px;height:10px;border-radius:2px;will-change:transform;box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .rng{position:relative;height:10px;background:var(--line);border-radius:6px;margin:16px 0 8px}
 .rng .band{position:absolute;top:0;bottom:0;background:#e3b9c8;border-radius:6px}
 .rng .tick{position:absolute;top:-4px;width:3px;height:18px;background:var(--mar);border-radius:2px;transform:translateX(-50%)}
@@ -1790,7 +1805,7 @@ function realDayAvg(){
 function homeAvg(mine,tries){
   var AR=LANG==="ar",el=document.getElementById("havg");if(!el)return;tries=tries||0;
   var note=function(t){el=document.getElementById("havg");if(el){el.innerHTML="<span>"+t+"</span>";el.className="hmavg on"}};
-  if(tries===0)note(AR?"جارٍ تحميل متوسط اللاعبين…":"Loading players’ average…");
+  if(tries===0){el.innerHTML="<span class='sr'>"+(AR?"جارٍ تحميل متوسط اللاعبين…":"Loading players’ average…")+"</span><i class='sk lt' style='width:96px'></i><i class='sk lt' style='width:64px;height:1.6em;margin-top:6px'></i>";el.className="hmavg on"}
   realDayAvg().then(function(r){el=document.getElementById("havg");if(!el)return;
     if(r.n>0){el.innerHTML="<span>"+(AR?"متوسط اللاعبين":"Players’ average")+"</span><b>"+faD(r.avg)+PCT()+"</b><i>"+(r.n===1&&mine&&Math.round(r.avg)===Math.round(mine)?(AR?"أنت أول من لعب اليوم":"Just you so far"):faD(r.n)+(AR?(r.n===1?" لاعب":" لاعبين"):(r.n===1?" player":" players")))+"</i>";el.className="hmavg on"}
     else if(tries<2)setTimeout(function(){homeAvg(mine,tries+1)},2500);
@@ -1811,7 +1826,7 @@ function home(){
   else hero="<div class='hmh solo'><button class='hmw' id='hpl'>"+(st.g.length?(AR?"أكمل أسئلة اليوم":"Continue today’s drop"):(AR?"العب أسئلة اليوم":"Play today’s drop"))+"</button></div>";
   var tiles=hist?"<div class='hmt'><div><span class='hmi f'>"+ICON_FLAME+"</span><p><b>"+faD(stats.streak||0)+"</b><small>"+(AR?(function(k){return k===1?"يوم متتالٍ":k===2?"يومان متتاليان":k>=3&&k<=10?"أيام متتالية":"يوماً متتالياً"})(stats.streak||0):"day streak")+"</small></p></div><div><span class='hmi'>"+ICON_COIN+"</span><p><b>"+faD(cn)+"</b><small>"+(AR?(cn===1?"عملة":cn===2?"عملتان":(cn>=3&&cn<=10)||cn===0?"عملات":"عملة")+" · التالية بعد "+nDays(left,true):(cn===1?"coin":"coins")+" · next in "+left+" day"+(left===1?"":"s"))+"</small></p></div></div>":"";
   var week=hist?"<div class='hmw7'><div class='hmwh'><b>"+(AR?"أسبوعك":"Your week")+"</b><span>"+(cnt?(AR?"المتوسط ":"Average ")+faD(Math.round(sum/cnt))+PCT():"")+"</span></div><div class='hmk'>"+w7.map(function(x,k){var d=new Date(x.d*864e5).getUTCDay();return "<div class='"+(k===6?"now":"")+"'><small>"+WD[d]+"</small><b style='"+(x.avg!==null?"background:"+col(x.avg)+";color:#fff":"")+"'>"+(x.avg!==null?faD(x.avg):"–")+"</b></div>"}).join("")+"</div></div>":"";
-  var grp=(groupsOn()||!window.RQGroups)?"<div><h3 class='bh' style='margin:6px 0 8px'>"+(AR?"المجموعات":"Groups")+"</h3><div id='hgl'><p class='note'>"+(AR?"جارٍ التحميل…":"Loading…")+"</p></div><div class='shg' style='grid-template-columns:1fr 1fr;margin-top:8px'><button class='shl' id='hgc'>"+(AR?"أنشئ مجموعة":"Create a group")+"</button><button class='shl' id='hgj'>"+(AR?"انضم برمز":"Join with a code")+"</button></div></div>":"";
+  var grp=(groupsOn()||!window.RQGroups)?"<div><h3 class='bh' style='margin:6px 0 8px'>"+(AR?"المجموعات":"Groups")+"</h3><div id='hgl'>"+skel("rows")+"</div><div class='shg' style='grid-template-columns:1fr 1fr;margin-top:8px'><button class='shl' id='hgc'>"+(AR?"أنشئ مجموعة":"Create a group")+"</button><button class='shl' id='hgj'>"+(AR?"انضم برمز":"Join with a code")+"</button></div></div>":"";
   mount("<div class='hm'>"+hero+(fin&&!bonus?tiles+coinCard():tiles)+week+grp+"</div>");
   app.classList.add("plain");
   var go=function(){intro=false;render();window.scrollTo(0,0)},g=function(x){return document.getElementById(x)};
@@ -1829,7 +1844,7 @@ function home(){
       if(!gs.length){box.innerHTML="<p class='note'>"+(AR?"لست في أي مجموعة بعد. أنشئ واحدة وادعُ أصدقاءك.":"You’re not in a group yet. Create one and invite your friends.")+"</p>";return}
       box.innerHTML="<div class='mis'>"+gs.map(function(x){return "<button class='mi' data-g='"+esc(x.id)+"'>"+ICON_USERS+"<div><b>"+esc(x.name)+"</b><span>"+nMembers(x.members)+(AR?" · المركز ":" · #")+faD(x.myRank||"-")+"</span></div>"+ICON_R+"</button>"}).join("")+"</div>";
       Array.prototype.forEach.call(box.querySelectorAll("button[data-g]"),function(b){b.onclick=function(){openGroup(b.getAttribute("data-g"))}})
-    },function(e){if(tok!==viewTok)return;retryBox(g("hgl"),e,AR?"تعذّر تحميل مجموعاتك":"Couldn’t load your groups",function(){var b=g("hgl");if(b)b.innerHTML="<p class='note'>"+(AR?"جارٍ التحميل…":"Loading…")+"</p>";wireG()})})}
+    },function(e){if(tok!==viewTok)return;retryBox(g("hgl"),e,AR?"تعذّر تحميل مجموعاتك":"Couldn’t load your groups",function(){var b=g("hgl");if(b)b.innerHTML=skel("rows");wireG()})})}
   var tries=0,tok0=viewTok,waitG=function(){if(!g("hgl"))return;
     if(window.RQGroups&&window.RQGroups.enabled){wireG();return}
     if((window.RQGroups&&!window.RQGroups.enabled)||tries++>40){var hb=g("hgl");if(hb&&hb.parentNode)hb.parentNode.style.display="none";return}
@@ -2261,6 +2276,11 @@ window.RQ_dayAvg=function(d){var x=load("tk8-s"+d,null);if(!x||x.day!==d||!Array
 window.RQ_answers=function(){var x=load("tk8-s"+today,null),o=[],i;if(!x||x.day!==today||!Array.isArray(x.s)||!Array.isArray(x.ids))return o;for(i=0;i<x.s.length&&i<3;i++){var q=Q[x.ids[i]];if(q&&x.g[i]>0)o.push({day:today,qi:x.ids[i],s:x.s[i],r:Math.round(L(x.g[i]/q.m)*1000)/1000})}return o};
 window.RQ_todayAvg=function(){var x=load("tk8-s"+today,null);if(!x||x.day!==today||!Array.isArray(x.s)||x.s.length!==3)return 0;return Math.round((x.s[0]+x.s[1]+x.s[2])/3)};
 window.RQ_onGroupsReady=function(){try{groupNudge()}catch(e){}};
+/* Skeleton loaders: grey placeholder rows that shimmer until the real content arrives, so nothing jumps and it feels
+   quicker than the word "Loading…" (kept for screen readers). Static with reduced motion. */
+function skel(kind){var AR=LANG==="ar",row="<div class='skr'><i class='sk sq'></i><div><i class='sk' style='width:62%'></i><i class='sk' style='width:40%;height:.7em;margin-top:7px'></i></div></div>";
+  var body=kind==="board"?"<i class='sk' style='height:86px;border-radius:18px;margin-bottom:12px'></i><i class='sk' style='height:38px;border-radius:12px;margin-bottom:12px'></i>"+row+row+row:row+row;
+  return "<div class='skel' role='status'><span class='sr'>"+(AR?"جارٍ التحميل…":"Loading…")+"</span>"+body+"</div>"}
 /* Connection problems (sign-in blocked, offline, a call that took too long) get one friendly message with a Retry button. */
 function connErr(e){var c=(e&&e.code)||"",m=(e&&e.message)||"";return !e||c==="rq-timeout"||/^auth\//.test(c)||c==="unavailable"||c==="deadline-exceeded"||/network|offline|timeout|failed to fetch/i.test(m)}
 function errText(e,fb){var AR=LANG==="ar";if(connErr(e))return AR?"تعذّر الاتصال. تحقّق من اتصالك وجرّب مرة أخرى.":"Couldn’t connect. Check your connection and try again.";return (e&&e.message)||fb}
@@ -2268,7 +2288,7 @@ function retryBox(box,e,fb,again){var AR=LANG==="ar";if(!box)return;box.innerHTM
 function openGroups(){
   var AR=LANG==="ar";
   if(!groupsOn()){sheetShell(AR?"المجموعات":"Groups","<p class='sub'>"+(AR?"المجموعات غير مُفعَّلة بعد. ستصبح متاحة عند إطلاق اللعبة، لتنافس أصدقاءك على لوحة أسبوعية.":"Groups aren’t switched on yet. They arrive when the game goes live, so you can race friends on a weekly leaderboard.")+"</p>"+(AR?"":"")+ "<button class='ghost' id='gbk' style='width:100%;margin-top:12px'>"+(AR?"رجوع":"Back")+"</button>");var bk=document.getElementById("gbk");if(bk)bk.onclick=openMenu;return}
-  sheetShell(AR?"المجموعات":"Groups","<div id='glist'><p class='note'>"+(AR?"جارٍ التحميل…":"Loading…")+"</p></div>"+
+  sheetShell(AR?"المجموعات":"Groups","<div id='glist'>"+skel("rows")+"</div>"+
     "<div class='shg' style='grid-template-columns:1fr 1fr;margin-top:4px'><button class='shl' id='gcreate'>"+(AR?"أنشئ مجموعة":"Create a group")+"</button><button class='shl' id='gjoin'>"+(AR?"انضم برمز":"Join with a code")+"</button></div>");
   document.getElementById("gcreate").onclick=function(){openGroupCreate()};
   document.getElementById("gjoin").onclick=function(){openGroupJoin("")};
@@ -2339,7 +2359,7 @@ function openGroup(id,cb){var AR=LANG==="ar";
     Array.prototype.forEach.call(box.querySelectorAll("[data-rm]"),function(bt){bt.onclick=function(){confirmRemove(id,b.name,bt.getAttribute("data-rm"),bt.getAttribute("data-nm"))}});
   }
   if(cb){paint(cb);return}
-  sheetShell(AR?"المجموعة":"Group","<div id='gbox'><p class='note'>"+(AR?"جارٍ التحميل…":"Loading…")+"</p></div>");
+  sheetShell(AR?"المجموعة":"Group","<div id='gbox'>"+skel("board")+"</div>");
   Promise.race([window.RQGroups.board(id),new Promise(function(_,rej){setTimeout(function(){rej(new Error("__slow__"))},7000)})]).then(paint,function(e){var box=document.getElementById("gbox");if(!box)return;var slow=e&&e.message==="__slow__";box.innerHTML="<p class='"+(slow?"note":"err")+"' style='text-align:center'>"+(slow?(AR?"يستغرق وقتاً أطول من المعتاد. تحقّق من اتصالك.":"Taking longer than usual. Check your connection."):esc(errText(e,AR?"تعذّر تحميل المجموعة":"Couldn’t load the group")))+"</p><button class='main' id='gretry'>"+(AR?"إعادة المحاولة":"Retry")+"</button><button class='ghost' id='gbk2' style='width:100%;margin-top:10px'>"+(AR?"رجوع":"Back")+"</button>";document.getElementById("gretry").onclick=function(){openGroup(id)};document.getElementById("gbk2").onclick=openGroups});
 }
 function confirmRemove(id,gname,who,nm){var AR=LANG==="ar",g=function(i){return document.getElementById(i)};
@@ -2376,7 +2396,7 @@ function toast(t){var el=document.getElementById("toast");if(!el){el=document.cr
 function intoGame(){closeSheet();if(!bonus)selectDay(today);intro=!!(st.g.length>=3&&!st.r&&!bonus);landOn=false;render();window.scrollTo(0,0)}
 window.RQ_inviteFlow=function(id){
   var AR=LANG==="ar",g=function(i){return document.getElementById(i)},meta=null,want=false,T=AR?"دعوة لمجموعة":"Group invite";invPending(id);ga("invite_open");
-  sheetShell(T,"<div class='shp' style='background:linear-gradient(135deg,var(--c),var(--c2))'><small>"+(AR?"دعوة":"Invitation")+"</small><b id='ivn'>"+(AR?"جارٍ التحميل…":"Loading…")+"</b><span id='ivm'>&nbsp;</span></div>"+
+  sheetShell(T,"<div class='shp' style='background:linear-gradient(135deg,var(--c),var(--c2))'><small>"+(AR?"دعوة":"Invitation")+"</small><b id='ivn'><i class='sk lt' style='display:inline-block;width:60%;height:.9em' aria-label='"+(AR?"جارٍ التحميل…":"Loading…")+"'></i></b><span id='ivm'>&nbsp;</span></div>"+
     "<label class='nl' for='gjn' style='margin-top:4px'>"+(AR?"اسمك":"Your name")+"</label><input id='gjn' class='inp' maxlength='24' autocomplete='off' placeholder='"+(AR?"مثلاً: سلطان":"e.g. Sam")+"'>"+
     "<p class='err' id='ge'></p><button class='main' id='gok'>"+(AR?"انضم":"Join")+"</button>"+
     "<button class='ghost' id='gno' style='width:100%;margin-top:10px'>"+(AR?"ربما لاحقاً":"Maybe later")+"</button>");
@@ -2550,7 +2570,7 @@ function openLogic(i){
 function reveal(i){
   var q=Q[ids[i]],g=st.g[i],s=st.s[i],pc=0,last=st.g.length>=3,U=unitOf(q,i),f=U[1],ul=qUL(q,U[0]);
   mount("<div class='qhead'>"+seg(i)+"<span class='catico'>"+(ICONS[q.c]||ICONS["Everyday Qatar"])+"</span></div><h2 class='sm' dir='auto'>"+qT(q)+"</h2>"+
-  "<div class='cmp'><div class='me'><small>"+tr("Your guess")+"</small><b>"+short(g/f)+"</b><em>"+ul+"</em></div><div class='them'><small>"+(q.c==="Facts"?(LANG==="ar"?"الجواب":"Answer"):tr("Our estimate"))+"</small><b>"+short(q.m/f)+"</b><em>"+ul+"</em></div></div>"+
+  "<div class='cmp'><div class='me'><small>"+tr("Your guess")+"</small><b>"+short(g/f)+"</b><em>"+ul+"</em></div><div class='them'><small>"+(q.c==="Facts"?(LANG==="ar"?"الجواب":"Answer"):tr("Our estimate"))+"</small><b aria-label='"+esc(short(q.m/f))+"'>"+odo(short(q.m/f))+"</b><em>"+ul+"</em></div></div>"+
   (q.asof?"<p class='note asof' style='text-align:center;margin:-4px 0 8px'>"+(LANG==="ar"?"حتى ":"As of ")+q.asof+"</p>":"")+
   "<div class='revrow dg'><div class='revhit'><div class='rscore'><span id='sn'>"+faD(0)+"</span><i>"+PCT()+"</i></div><div class='rverd'>"+verdict(g,q)+"</div></div>"+
   "<div class='revg'>"+qSlot()+"</div></div>"+
@@ -2558,8 +2578,31 @@ function reveal(i){
   app.classList.add("qb");
   document.getElementById("lg").onclick=function(){openLogic(i)};
   document.getElementById("nx").onclick=function(){if(busy)return;busy=true;st.r=false;saveState();busy=false;render();window.scrollTo(0,0)};
-  revT0=performance.now();animate(s,pc);chartLater("q",ids[i],s,viewTok);
+  revT0=performance.now();animate(s,pc);chartLater("q",ids[i],s,viewTok);odoRun();
+  if(ratio(g,q)<=1.05){setTimeout(function(){burst(document.querySelector(".revhit"))},420)}
 }
+/* Rolling digits for "Our estimate": each digit spins up like an odometer and lands left to right (~0.9s in all).
+   Separators and words stay still. Screen readers get the plain number (aria-label). Off with reduced motion. */
+function odo(str){var m=/^([0-9٠-٩][0-9٠-٩.,٫٬]*)([\s\S]*)$/.exec(String(str));if(!m||reduce)return esc(str);
+  var A="٠١٢٣٤٥٦٧٨٩",ar=/[٠-٩]/.test(m[1]),col=function(d){var r="",k;for(k=0;k<20;k++)r+="<i>"+(ar?A.charAt(k%10):k%10)+"</i>";return r},h="",n=0;
+  m[1].split("").forEach(function(ch){var d=ar?A.indexOf(ch):"0123456789".indexOf(ch);
+    if(d<0){h+="<span class='odp'>"+ch+"</span>";return}
+    h+="<span class='odc'><span class='odr' style='--d:"+(10+d)+";--k:"+(n++)+"'>"+col()+"</span></span>"});
+  return "<span class='odo' dir='ltr' aria-hidden='true'>"+h+"</span>"+esc(m[2])}
+function odoRun(){if(reduce)return;var r=document.querySelectorAll(".odr");if(!r.length)return;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){Array.prototype.forEach.call(r,function(e){e.classList.add("go")})})})}
+/* Confetti: a short burst in a fixed bright mix (visible on every card colour) from an element (Spot on, streak coin). ~40 pieces, 1.4s, then removed.
+   Uses the Web Animations API; skipped with reduced motion or if unsupported. */
+function burst(from){try{if(reduce||!from||!document.body.animate)return;var b=from.getBoundingClientRect(),
+  cols=["#ffd84d","#ffffff","#22c55e","#ff5a7a","#a78bfa","#38bdf8"],
+  box=document.createElement("div"),i,el,a,v,dx,dy;box.className="confetti";box.setAttribute("aria-hidden","true");document.body.appendChild(box);
+  var x0=b.left+b.width/2,y0=b.top+b.height/2;
+  for(i=0;i<42;i++){el=document.createElement("i");el.style.background=cols[i%cols.length];el.style.left=x0+"px";el.style.top=y0+"px";
+    if(i%3===0){el.style.width="6px";el.style.height="14px"}box.appendChild(el);
+    a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.25;v=160+Math.random()*190;dx=Math.cos(a)*v;dy=Math.sin(a)*v;
+    el.animate([{transform:"translate(-50%,-50%) rotate(0deg)",opacity:1},{transform:"translate("+(dx*.75-4)+"px,"+(dy*.75)+"px) rotate("+(Math.random()*360)+"deg)",opacity:1,offset:.45},
+      {transform:"translate("+dx+"px,"+(dy+260+Math.random()*120)+"px) rotate("+(360+Math.random()*540)+"deg)",opacity:0}],{duration:1250+Math.random()*350,easing:"cubic-bezier(.15,.7,.35,1)",fill:"forwards"})}
+  setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box)},1800)}catch(e){}}
 var TIERS=[[0,"Fresh Off the Plane","Welcome to Qatar. It’s hot."],[15,"Karak Rookie","Warming up. Needs more sugar."],[35,"Corniche Regular","Solid. Bring karak next time."],[55,"Souq Veteran","You could haggle with a spreadsheet."],[72,"Majlis Elder","Everyone waits for your estimate."],[88,"Desert Oracle","You don’t guess. You just know."]];
 function rankIdx(a){var k=0;TIERS.forEach(function(t,i){if(a>=t[0])k=i});return k}
 function rankOf(a){return TIERS[rankIdx(a)].slice(1)}
@@ -2653,7 +2696,7 @@ function done(){
   document.getElementById("dsh").onclick=function(){landOn=false;intro=true;render();window.scrollTo(0,0)};
   var ab=document.getElementById("arch");if(ab)ab.onclick=function(){var d=new Date(day*864e5);cm={y:d.getUTCFullYear(),m:d.getUTCMonth()};openMenu()};
   wireCoin();var tn=document.getElementById("tnew");if(tn)tn.onclick=function(){today=dayNum();selectDay(today);intro=false;render();window.scrollTo(0,0)};
-  if(!bonus&&st.cg&&!st.cgs){st.cgs=1;saveState();setTimeout(earnedShow,600)}
+  if(!bonus&&st.cg&&!st.cgs){st.cgs=1;saveState();setTimeout(earnedShow,600);setTimeout(function(){burst(document.querySelector(".rsc")||document.getElementById("app"))},700)}
   if(cdTimer)clearInterval(cdTimer);
   cdTimer=setInterval(function(){var el=document.getElementById("cdn");if(!el){clearInterval(cdTimer);cdTimer=null;return}el.textContent=fmtDur(nextMidnight())},1000);
   animate(avg,pc);chartLater("day",0,avg,viewTok);
